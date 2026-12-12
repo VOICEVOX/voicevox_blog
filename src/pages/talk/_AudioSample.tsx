@@ -29,11 +29,11 @@ export default function AudioSample({
   assertNonNullable(selectedStyle);
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="space-y-sm flex flex-1 flex-col">
       <hr className="vv-hr" />
-      <div className="gap-xs py-xs flex flex-1 items-center justify-center">
-        <div className="gap-2xs flex min-w-0 flex-1 flex-col items-center justify-center">
-          <span className="text-sm whitespace-nowrap">音声サンプル</span>
+      <div className="flex flex-1 items-center gap-x-2.5">
+        <div className="py-2xs flex flex-1 flex-col items-center gap-y-0.75">
+          <span className="whitespace-nowrap">音声サンプル</span>
           <div className="flex gap-[3px]">
             {selectedAudioUrls.map((url, index) => (
               <PlayButton
@@ -45,22 +45,16 @@ export default function AudioSample({
             ))}
           </div>
         </div>
-        {styles.length > 0 && (
-          <div className="gap-2xs flex min-w-0 flex-1 flex-col items-center justify-center">
-            <span className="text-sm whitespace-nowrap">スタイル</span>
-            {styles.length === 1 ? (
-              <span className="flex h-10 items-center border border-transparent px-5 py-2 text-base font-medium whitespace-nowrap text-neutral-900">
-                <span>{selectedStyle}</span>
-              </span>
-            ) : (
-              <StyleDropdown
-                className="max-w-full"
-                styles={styles}
-                selectedStyle={selectedStyle}
-                setSelectedStyle={setSelectedStyle}
-                characterName={characterName}
-              />
-            )}
+        {styles.length > 1 && (
+          <div className="py-2xs flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
+            <span className="whitespace-nowrap">スタイル</span>
+            <StyleDropdown
+              className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
+              styles={styles}
+              selectedStyle={selectedStyle}
+              setSelectedStyle={setSelectedStyle}
+              characterName={characterName}
+            />
           </div>
         )}
       </div>
