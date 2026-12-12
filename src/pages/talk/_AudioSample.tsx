@@ -49,9 +49,8 @@ export default function AudioSample({
           <div className="gap-2xs flex min-w-0 flex-1 flex-col items-center justify-center">
             <span className="text-sm whitespace-nowrap">スタイル</span>
             {styles.length === 1 ? (
-              <span className="flex h-10 items-center gap-1.5 border border-transparent px-5 py-2 text-base font-medium whitespace-nowrap text-neutral-900">
+              <span className="flex h-10 items-center border border-transparent px-5 py-2 text-base font-medium whitespace-nowrap text-neutral-900">
                 <span>{selectedStyle}</span>
-                <span aria-hidden="true" className="-mr-1 w-5 shrink-0" />
               </span>
             ) : (
               <StyleDropdown
