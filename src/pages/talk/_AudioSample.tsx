@@ -29,10 +29,10 @@ export default function AudioSample({
   assertNonNullable(selectedStyle);
 
   return (
-    <div className="space-y-xs flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <hr className="vv-hr" />
-      <div className="flex flex-1 items-center gap-x-2.5">
-        <div className="py-2xs flex flex-1 flex-col items-center gap-y-0.75">
+      <div className="pt-sm pb-md flex flex-1 items-center gap-x-2.5">
+        <div className="flex flex-1 flex-col items-center gap-y-0.75">
           <span className="whitespace-nowrap">音声サンプル</span>
           <div className="flex gap-[3px]">
             {selectedAudioUrls.map((url, index) => (
@@ -46,7 +46,7 @@ export default function AudioSample({
           </div>
         </div>
         {styles.length > 1 && (
-          <div className="py-2xs flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
             <span className="whitespace-nowrap">スタイル</span>
             <StyleDropdown
               className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
