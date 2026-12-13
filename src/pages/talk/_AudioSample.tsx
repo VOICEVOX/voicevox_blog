@@ -31,7 +31,7 @@ export default function AudioSample({
   return (
     <div className="flex flex-1 flex-col">
       <hr className="vv-hr" />
-      <div className="pt-sm pb-md flex flex-1 items-center gap-x-2.5">
+      <div className="py-sm flex flex-1 items-center gap-x-2.5">
         <div className="flex flex-1 flex-col items-center gap-y-0.75">
           <span className="whitespace-nowrap">音声サンプル</span>
           <div className="flex gap-[3px]">
