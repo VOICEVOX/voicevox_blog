@@ -29,9 +29,9 @@ export default function AudioSample({
   assertNonNullable(selectedStyle);
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="space-y-sm">
       <hr className="vv-hr" />
-      <div className="py-sm flex flex-1 items-center gap-x-2.5">
+      <div className="flex gap-x-2.5">
         <div className="flex flex-1 flex-col items-center gap-y-0.75">
           <span className="whitespace-nowrap">音声サンプル</span>
           <div className="flex gap-[3px]">
