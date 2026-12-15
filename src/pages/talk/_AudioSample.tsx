@@ -34,7 +34,7 @@ export default function AudioSample({
       <div className="flex gap-x-2.5">
         <div className="flex flex-1 flex-col items-center gap-y-0.75">
           <span className="whitespace-nowrap">音声サンプル</span>
-          <div className="flex gap-[3px]">
+          <div className="flex gap-0.75">
             {selectedAudioUrls.map((url, index) => (
               <PlayButton
                 key={index}
@@ -48,6 +48,7 @@ export default function AudioSample({
         {styles.length > 1 && (
           <div className="flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
             <span className="whitespace-nowrap">スタイル</span>
+            {/* TODO: 幅に収まらないスタイル名の省略は現状ここだけなので呼び出し側で指定。Button側で標準動作にするかオプションにするか検討する */}
             <StyleDropdown
               className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
               styles={styles}
