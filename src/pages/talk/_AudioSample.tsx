@@ -48,7 +48,9 @@ export default function AudioSample({
         {styles.length > 1 && (
           <div className="flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
             <span className="whitespace-nowrap">スタイル</span>
-            {/* TODO: 幅に収まらないスタイル名の省略は現状ここだけなので呼び出し側で指定。Button側で標準動作にするかオプションにするか検討する */}
+            {/* 幅に収まらないスタイル名を省略する
+                TODO: 省略はここだけなので呼び出し側で無理やり指定している。
+                Button側で標準動作にするか、コンポーネントのオプションにするか検討する。 */}
             <StyleDropdown
               className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
               styles={styles}
