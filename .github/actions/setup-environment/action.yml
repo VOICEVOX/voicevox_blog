@@ -21,7 +21,7 @@ runs:
       run: pnpm install
 
     - name: Setup mise
-      uses: jdx/mise-action@e6a8b3978addb5a52f2b4cd9d91eafa7f0ab959d # v4.2.0
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
     - name: Setup fontTools
       shell: bash
