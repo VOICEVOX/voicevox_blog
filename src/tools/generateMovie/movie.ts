@@ -140,19 +140,7 @@ export async function writeMovie(
   );
   execFileSync(
     "ffmpeg",
-    [
-      "-v",
-      "error",
-      "-sseof",
-      "-0.6",
-      "-i",
-      name,
-      "-frames:v",
-      "1",
-      "-update",
-      "1",
-      poster,
-    ],
+    ["-v", "error", "-i", name, "-frames:v", "1", "-update", "1", poster],
     { cwd: directory, stdio: "inherit" },
   );
 }
