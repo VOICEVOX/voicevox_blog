@@ -14,7 +14,6 @@ const styles = [
 export default {
   key,
   name: "小夜/SAYO",
-  englishName: "SAYO",
   id: "sayo",
   rubyName:
     "<ruby>小夜<rp>(</rp><rt>さよ</rt><rp>)</rp></ruby><ruby>/SAYO</ruby>",

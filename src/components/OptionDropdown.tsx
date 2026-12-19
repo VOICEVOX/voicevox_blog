@@ -1,11 +1,9 @@
 import Button from "@/components/ui/Button/Button";
 import type { ButtonShape } from "@/components/ui/Button/helper";
 import { useAdaptivePopup } from "@/components/ui/popup/useAdaptivePopup";
-import { assertNonNullable } from "@/helper";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import type { JSX } from "react";
 
 /** ボタンで選択肢を切り替える */
 export default function OptionDropdown({
@@ -15,25 +13,22 @@ export default function OptionDropdown({
   ariaLabel,
   size,
   shape,
-  direction,
-  debugForceOpen,
   className,
   triggerClassName,
+  direction = "down",
+  debugForceOpen = false,
 }: {
-  options: { value: string; label: string }[];
+  options: string[];
   value: string;
   onValueChange: (value: string) => void;
   ariaLabel: string;
   size: "sm" | "md";
   shape: ButtonShape;
-  direction?: "up" | "down";
-  debugForceOpen?: boolean;
   className?: string;
   triggerClassName?: string;
-}): JSX.Element {
-  const selectedOption = options.find((option) => option.value === value);
-  assertNonNullable(selectedOption);
-
+  direction?: "up" | "down";
+  debugForceOpen?: boolean;
+}) {
   const isUp = direction === "up";
   const {
     contentRef,
@@ -56,7 +51,7 @@ export default function OptionDropdown({
       open={open}
       onOpenChange={handleOpenChange}
     >
-      <div className={`relative inline-block ${className ?? ""}`}>
+      <div className={`relative inline-block ${className || ""}`}>
         <div
           ref={triggerWrapperRef}
           onMouseEnter={handleTriggerMouseEnter}
@@ -77,7 +72,7 @@ export default function OptionDropdown({
               onKeyDownCapture={handleTriggerKeyDownCapture}
               onPointerDownCapture={handleTriggerPointerDownCapture}
             >
-              {selectedOption.label}
+              {value}
             </Button>
           </DropdownMenu.Trigger>
         </div>
@@ -97,13 +92,13 @@ export default function OptionDropdown({
               value={value}
               onValueChange={onValueChange}
             >
-              {options.map(({ value, label }) => (
+              {options.map((option) => (
                 <DropdownMenu.RadioItem
-                  key={value}
-                  value={value}
+                  key={option}
+                  value={option}
                   className={`vv-status-layer px-md data-[state=checked]:bg-primary block w-full rounded py-1.5 text-left ${size === "sm" ? "text-xs" : "text-sm"} whitespace-nowrap data-[state=checked]:font-semibold data-[state=checked]:text-neutral-900`}
                 >
-                  {label}
+                  {option}
                 </DropdownMenu.RadioItem>
               ))}
             </DropdownMenu.RadioGroup>

@@ -1,26 +1,35 @@
 ---
 import { characterInfos } from "@/constants/characterInfo";
-import CharacterCard from "@/pages/song/_CharacterCard.astro";
+import HummingCharacterCard from "@/pages/song/_HummingCharacterCard.astro";
+import SongCharacterCard from "@/pages/song/_SongCharacterCard.astro";
+import {
+  hummingCharacterKeys,
+  songCharacterKeys,
+} from "@/pages/song/_characterKeys";
 import Showcase from "../_Showcase.astro";
 ---
 
 <Showcase
   title="CharacterCard (song)"
-  data-theme="dark"
   bodyClass="bg-black text-white"
+  isDark={true}
 >
   <div class="p-md gap-md flex flex-wrap items-start justify-center">
-    <CharacterCard
-      characterInfo={characterInfos["波音リツ"]}
-      styleType="song"
-    />
-    <CharacterCard
-      characterInfo={characterInfos["波音リツ"]}
-      styleType="humming"
-    />
-    <CharacterCard
-      characterInfo={characterInfos["モチノキョウコ"]}
-      styleType="humming"
-    />
+    {
+      songCharacterKeys
+        .slice(0, 3)
+        .map((characterKey) => (
+          <SongCharacterCard characterInfo={characterInfos[characterKey]} />
+        ))
+    }
+  </div>
+  <div class="p-md gap-sm flex flex-wrap justify-center">
+    {
+      hummingCharacterKeys
+        .slice(0, 3)
+        .map((characterKey) => (
+          <HummingCharacterCard characterInfo={characterInfos[characterKey]} />
+        ))
+    }
   </div>
 </Showcase>

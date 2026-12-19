@@ -1,27 +1,27 @@
 import OptionDropdown from "@/components/OptionDropdown";
-import { useState, type JSX } from "react";
+import { useState } from "react";
 
 type Props = { styles: string[] };
 
 /** スタイル選択を閉じた状態で表示する */
-export function StyleDropdownClosed({ styles }: Props): JSX.Element {
+export function StyleDropdownClosed({ styles }: Props) {
   return <StyleDropdownDemo styles={styles} />;
 }
 
 /** スタイル選択を開いた状態で表示する */
-export function StyleDropdownOpened({ styles }: Props): JSX.Element {
+export function StyleDropdownOpened({ styles }: Props) {
   return <StyleDropdownDemo styles={styles} debugForceOpen={true} />;
 }
 
 function StyleDropdownDemo({
   styles,
   debugForceOpen,
-}: Props & { debugForceOpen?: boolean }): JSX.Element {
+}: Props & { debugForceOpen?: boolean }) {
   const [selectedStyle, setSelectedStyle] = useState(styles[0]);
 
   return (
     <OptionDropdown
-      options={styles.map((style) => ({ value: style, label: style }))}
+      options={styles}
       value={selectedStyle}
       onValueChange={setSelectedStyle}
       ariaLabel="デモのサンプルボイスのスタイルを選択"

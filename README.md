@@ -138,12 +138,9 @@ pnpm run generateThumb
    - `src/assets/talk-audios`にトーク系音声サンプル
    - `src/assets/dormitory-audios`にボイボ寮音声サンプル
    - `src/assets/song-audios`にソング系音声サンプル
-     - 音声を用意する場合はスタイルごとに `001` から `003` の3件
    - `src/assets/portrait-images`に立ち絵
    - `src/assets/bustup-images`にバストアップイラスト
    - `src/constants/characterInfos/`にキャラクター情報追加
-     - ソングのキャラクターは `englishName` に英字名を指定
-     - ソングのサンプル名を変える場合は、該当スタイルに `sampleNames: ["曲名A", "曲名B", "曲名C"]` のように音声の順に指定
    - `src/constants/characterInfo.ts`にキャラクター情報import
    - 呼び方・製品ページサムネ・ボイボ寮サムネ
 4. バージョンを更新

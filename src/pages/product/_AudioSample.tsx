@@ -33,17 +33,14 @@ export default function AudioSample({
         </div>
         {audioSamples.length > 1 && (
           <OptionDropdown
-            options={audioSamples.map(({ style }) => ({
-              value: style,
-              label: style,
-            }))}
+            options={audioSamples.map(({ style }) => style)}
             value={selectedAudioSample.style}
             onValueChange={setSelectedStyle}
             ariaLabel={`${characterInfo.name}のサンプルボイスのスタイルを選択`}
             size="md"
             shape="pill"
-            direction="up"
             className="mt-xs"
+            direction="up"
           />
         )}
       </div>

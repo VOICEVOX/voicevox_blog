@@ -40,16 +40,13 @@ export default function AudioSample({
                 TODO: 省略はここだけなので呼び出し側で無理やり指定している。
                 Button側で標準動作にするか、コンポーネントのオプションにするか検討する。 */}
             <OptionDropdown
-              className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
-              options={audioSamples.map(({ style }) => ({
-                value: style,
-                label: style,
-              }))}
+              options={audioSamples.map(({ style }) => style)}
               value={selectedStyle}
               onValueChange={setSelectedStyle}
               ariaLabel={`${characterName}のサンプルボイスのスタイルを選択`}
               size="md"
               shape="pill"
+              className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
             />
           </div>
         )}

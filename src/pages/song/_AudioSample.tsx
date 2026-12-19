@@ -8,109 +8,122 @@ import {
   faForwardStep,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState, type JSX } from "react";
+import { useState } from "react";
 
-/** ソングまたはハミングのサンプル音声を選んで再生する */
-export default function AudioSample({
-  audioSamples,
-  characterName,
-  color,
-}: {
+const SAMPLE_NAMES = ["サンプル01", "サンプル02", "サンプル03"];
+
+type Props = {
   audioSamples: CharacterInfo["songVoiceAudios"];
   characterName: string;
   color: string;
-}): JSX.Element {
-  const [{ style, sampleIndex }, setSelection] = useState({
-    style: audioSamples[0].style,
+};
+
+function useAudioSample(audioSamples: Props["audioSamples"]) {
+  const [{ selectedStyle, sampleIndex }, setSelection] = useState({
+    selectedStyle: audioSamples[0].style,
     sampleIndex: 0,
   });
   const selectedAudioSample = audioSamples.find(
-    (audio) => audio.style === style,
+    ({ style }) => style === selectedStyle,
   );
   assertNonNullable(selectedAudioSample);
-  const { styleType, urls, sampleNames } = selectedAudioSample;
-  const isSong = styleType === "song";
-  const libraryName = isSong ? "ソング" : "ハミング";
+
+  const selectStyle = (style: string) => {
+    if (style === selectedStyle) return;
+    setSelection({ selectedStyle: style, sampleIndex: 0 });
+  };
+
+  const selectSample = (sampleIndex: number) => {
+    setSelection({ selectedStyle, sampleIndex });
+  };
+
+  return {
+    selectedStyle,
+    selectStyle,
+    sampleIndex,
+    selectSample,
+    urls: selectedAudioSample.urls,
+  };
+}
+
+/** ソングのサンプル音声を選んで再生する */
+export function SongAudioSample({ audioSamples, characterName, color }: Props) {
+  const { selectedStyle, selectStyle, sampleIndex, selectSample, urls } =
+    useAudioSample(audioSamples);
   const hasMultipleStyles = audioSamples.length > 1;
-
-  const selectStyle = (nextStyle: string): void => {
-    if (nextStyle === style) return;
-    setSelection({ style: nextStyle, sampleIndex: 0 });
-  };
-
-  const songTriggerClass = "vv-button-compact border-none bg-transparent";
-  const styleSelector = (
-    <>
-      {hasMultipleStyles && (
-        <OptionDropdown
-          options={audioSamples.map(({ style }) => ({
-            value: style,
-            label: style,
-          }))}
-          value={style}
-          onValueChange={selectStyle}
-          ariaLabel={`${characterName}の${libraryName}のスタイルを選択。現在は${style}`}
-          size={isSong ? "md" : "sm"}
-          shape={isSong ? "rounded" : "pill"}
-          triggerClassName={
-            isSong ? songTriggerClass : "border-none bg-transparent"
-          }
-        />
-      )}
-      {/* NOTE: スタイルを選択できるカードと文字の大きさ・太さ・位置を揃えるため */}
-      {!isSong && !hasMultipleStyles && (
-        <p className="vv-button-size-sm flex h-(--vv-button-height) items-center text-(length:--vv-button-font-size) font-(--vv-button-font-weight)">
-          {style}
-        </p>
-      )}
-    </>
-  );
-  if (urls.length === 0) return styleSelector;
-
-  const moveSample = (offset: -1 | 1): void => {
-    setSelection({
-      style,
-      sampleIndex: (sampleIndex + offset + urls.length) % urls.length,
-    });
-  };
-
-  const getSampleName = (index: number): string =>
-    sampleNames?.[index] ?? `サンプル0${index + 1}`;
-  const sampleName = getSampleName(sampleIndex);
-  const sampleUrl = urls[sampleIndex];
-  const playButton = (
-    <PlayButton
-      key={sampleUrl}
-      url={sampleUrl}
-      name={`${characterName}の${libraryName} ${style}の${sampleName}`}
-      color={color}
-    />
-  );
+  const sampleName = SAMPLE_NAMES[sampleIndex];
+  const triggerClassName = "vv-button-compact border-none bg-transparent";
 
   return (
     <>
-      {styleSelector}
-      {isSong ? (
+      {hasMultipleStyles && (
+        <OptionDropdown
+          options={audioSamples.map(({ style }) => style)}
+          value={selectedStyle}
+          onValueChange={selectStyle}
+          ariaLabel={`${characterName}のソングのスタイルを選択。現在は${selectedStyle}`}
+          size="md"
+          shape="rounded"
+          triggerClassName={triggerClassName}
+        />
+      )}
+      {urls.length > 0 && (
         <div
           className={`gap-xs flex items-center ${hasMultipleStyles ? "pt-2xs" : "pt-sm"}`}
         >
-          {playButton}
+          <PlayButton
+            key={urls[sampleIndex]}
+            url={urls[sampleIndex]}
+            name={`${characterName}のソング ${selectedStyle}の${sampleName}`}
+            color={color}
+          />
           <OptionDropdown
-            options={urls.map((_, index) => ({
-              value: String(index),
-              label: getSampleName(index),
-            }))}
-            value={String(sampleIndex)}
-            onValueChange={(value) =>
-              setSelection({ style, sampleIndex: Number(value) })
-            }
+            options={SAMPLE_NAMES}
+            value={sampleName}
+            onValueChange={(name) => selectSample(SAMPLE_NAMES.indexOf(name))}
             ariaLabel={`${characterName}のソングのサンプルを選択。現在は${sampleName}`}
             size="md"
             shape="rounded"
-            triggerClassName={songTriggerClass}
+            triggerClassName={triggerClassName}
           />
         </div>
+      )}
+    </>
+  );
+}
+
+/** ハミングのサンプル音声を選んで再生する */
+export function HummingAudioSample({
+  audioSamples,
+  characterName,
+  color,
+}: Props) {
+  const { selectedStyle, selectStyle, sampleIndex, selectSample, urls } =
+    useAudioSample(audioSamples);
+
+  const moveSample = (offset: -1 | 1) => {
+    selectSample((sampleIndex + offset + urls.length) % urls.length);
+  };
+
+  return (
+    <>
+      {audioSamples.length > 1 ? (
+        <OptionDropdown
+          options={audioSamples.map(({ style }) => style)}
+          value={selectedStyle}
+          onValueChange={selectStyle}
+          ariaLabel={`${characterName}のハミングのスタイルを選択。現在は${selectedStyle}`}
+          size="sm"
+          shape="pill"
+          triggerClassName="border-none bg-transparent"
+        />
       ) : (
+        /* NOTE: スタイルを選択できるカードと文字の大きさ・太さ・位置を揃えるため */
+        <p className="vv-button-size-sm flex h-(--vv-button-height) items-center text-(length:--vv-button-font-size) font-(--vv-button-font-weight)">
+          {selectedStyle}
+        </p>
+      )}
+      {urls.length > 0 && (
         <div className="gap-xs pt-2xs mt-auto flex items-center">
           <IconButton
             size="sm"
@@ -122,7 +135,12 @@ export default function AudioSample({
           >
             <FontAwesomeIcon icon={faBackwardStep} />
           </IconButton>
-          {playButton}
+          <PlayButton
+            key={urls[sampleIndex]}
+            url={urls[sampleIndex]}
+            name={`${characterName}のハミング ${selectedStyle}の${SAMPLE_NAMES[sampleIndex]}`}
+            color={color}
+          />
           <IconButton
             size="sm"
             border

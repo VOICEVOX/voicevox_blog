@@ -36,7 +36,7 @@ function makeTalkVoiceAudios(key: CharacterKey, styles: Styles) {
 /** ソング音声をスタイルごとに分ける */
 function makeSongVoiceAudios(key: CharacterKey, styles: Styles) {
   return styles
-    .filter((v) => v.type !== "talk")
+    .filter((v) => ["song", "humming"].includes(v.type))
     .map((v) => {
       const urls = songAudiosAndPaths[key]
         .filter(
@@ -50,12 +50,7 @@ function makeSongVoiceAudios(key: CharacterKey, styles: Styles) {
           `キャラクター「${key}」の音声（スタイル：${v.name}、タイプ：${v.type}）の数が0または3ではありません。現在の数：${urls.length}`,
         );
       }
-      return {
-        style: v.name,
-        styleType: v.type,
-        urls,
-        sampleNames: v.type === "song" ? v.sampleNames : undefined,
-      };
+      return { style: v.name, styleType: v.type as "song" | "humming", urls };
     });
 }
 
