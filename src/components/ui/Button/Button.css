@@ -20,9 +20,7 @@
 }
 
 @utility vv-button-compact {
-  &.vv-button {
-    --vv-button-px: var(--vv-button-py);
-  }
+  --vv-button-px: var(--vv-button-py);
 }
 
 @utility vv-button-kind-solid {
@@ -35,10 +33,8 @@
 }
 
 @utility vv-button-kind-ghost {
-  &.vv-button {
-    --vv-button-border-width: 0;
-    --vv-button-bg-color: transparent;
-  }
+  --vv-button-border-width: 0;
+  --vv-button-bg-color: transparent;
 }
 
 @utility vv-button-tone-primary {
