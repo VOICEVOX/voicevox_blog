@@ -128,7 +128,7 @@ const backgroundImageSrc = (await getImage({ src: backgroundImage })).src;
     <section class="py-0" aria-labelledby="song">
       <div class="px-xl mx-auto w-full max-w-6xl">
         <h2 id="song" class="mb-xl text-3xl font-bold">ソング</h2>
-        <div class="gap-md flex flex-wrap items-start">
+        <div class="gap-md flex flex-wrap items-start max-lg:justify-center">
           {
             songCharacterKeys.map((characterKey) => (
               <SongCharacterCard characterInfo={characterInfos[characterKey]} />
