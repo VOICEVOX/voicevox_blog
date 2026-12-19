@@ -135,19 +135,19 @@ pnpm run generateThumb
 GitHub Actions では、以下の手順で紹介動画とサムネイルを更新できます。
 
 1. フォークしたリポジトリの設定で GitHub Actions を有効にします。
-2. GitHub の Actions タブから「Record landing movie」ワークフローを選択し、「Run workflow」をクリックします。
+2. GitHub の Actions タブから「Generate movie」ワークフローを選択し、「Run workflow」をクリックします。
 3. 更新したい作業ブランチを選択して実行します。
 
    gh コマンドでも実行できます。
 
    ```bash
-   gh workflow run record_landing_movie.yml -R (ユーザー名)/voicevox_blog --ref (ブランチ名)
+   gh workflow run generate_movie.yml -R (ユーザー名)/voicevox_blog --ref (ブランチ名)
    ```
 
 4. Github Workflow が完了すると、更新された紹介動画とサムネイルが選択したブランチにコミットされます。
 5. 更新された動画とサムネイルを確認し、プルリクエストを作成します。
 
-詳しくは[録画ツールの README](src/tools/recordLandingMovie/README.md) を参照してください。
+詳しくは[録画ツールの README](src/tools/generateMovie/README.md) を参照してください。
 
 ## キャラクター追加方法
 

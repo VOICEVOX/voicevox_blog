@@ -1,4 +1,4 @@
-name: Record landing movie
+name: Generate movie
 
 on:
   workflow_dispatch:
@@ -33,10 +33,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y 7zip ffmpeg
           pnpm exec playwright install-deps chromium
-          pnpm run recordLandingMovie install-browser
+          pnpm run generateMovie install-browser
 
       - name: Record landing movie
-        run: pnpm run recordLandingMovie record --output-dir "$RUNNER_TEMP/landing-movie"
+        run: pnpm run generateMovie record --output-dir "$RUNNER_TEMP/landing-movie"
 
       - name: Upload landing movie and thumbnail
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

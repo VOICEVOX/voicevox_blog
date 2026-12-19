@@ -1,7 +1,7 @@
 # トップページの紹介動画を録画するツール
 
 このツールは、AI がソースコードを読み書きして保守することを前提に作られています。
-複雑なコードをすべて自力で読み解く必要はありません。修正は AI に依頼してください。
+人間が書くことは禁止されています。修正は AI に依頼してください。
 
 ## ローカルで録画する
 
@@ -15,10 +15,10 @@ pnpm install
 # pnpm exec playwright install-deps chromium
 
 # 録画用の Chromium をインストール
-pnpm run recordLandingMovie install-browser
+pnpm run generateMovie install-browser
 
 # 紹介動画を録画
-pnpm run recordLandingMovie record
+pnpm run generateMovie record
 ```
 
 `record` は VOICEVOX ENGINE とブラウザー版エディターを自動で準備し、録画中だけ起動します。
