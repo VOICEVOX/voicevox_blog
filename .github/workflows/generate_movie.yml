@@ -11,15 +11,6 @@ jobs:
   record:
     runs-on: ubuntu-24.04 # NOTE: Playwright 1.59.1 は Ubuntu 26.04 で Chromium を取得できない。
     steps:
-      - name: Validate recording ref
-        env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          if [[ "$GITHUB_REF_TYPE" != "branch" || "$GITHUB_REF_NAME" == "$DEFAULT_BRANCH" ]]; then
-            echo "::error::録画は作業ブランチを選んで実行してください。"
-            exit 1
-          fi
-
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -32,8 +23,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y 7zip ffmpeg
-          pnpm exec playwright install-deps chromium
-          pnpm run generateMovie install-browser
+          pnpm exec playwright install --with-deps chromium
 
       - name: Record landing movie
         run: pnpm run generateMovie record --output-dir "$RUNNER_TEMP/landing-movie"

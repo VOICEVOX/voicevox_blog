@@ -6,7 +6,6 @@
 import { RecordingTimingError, captureDemo } from "./demo";
 import { writeMovie } from "./movie";
 import { withRecordingServers } from "./servers";
-import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
   mkdirSync,
@@ -26,27 +25,14 @@ const { positionals, values } = parseArgs({
     "output-dir": { type: "string" },
   },
 });
-const [command] = z
-  .tuple([z.enum(["install-browser", "record"])])
-  .parse(positionals);
-
-const outputDir = values["output-dir"];
-if (outputDir != null) {
-  if (command !== "record") {
-    throw new Error("--output-dir は record でのみ指定できます");
-  }
-  z.string().min(1).parse(outputDir);
-}
+z.tuple([z.literal("record")]).parse(positionals);
+const outputDir = z.string().min(1).optional().parse(values["output-dir"]);
 
 if (process.platform !== "linux" || process.arch !== "x64") {
   throw new Error("録画ツールは Linux x64 専用です");
 }
 
-if (command === "install-browser") {
-  execFileSync("playwright", ["install", "chromium"], { stdio: "inherit" });
-} else {
-  await record(resolve(outputDir ?? defaultOutputDir));
-}
+await record(resolve(outputDir ?? defaultOutputDir));
 
 async function record(output: string): Promise<void> {
   const work = mkdtempSync(join(tmpdir(), "voicevox-landing-"));

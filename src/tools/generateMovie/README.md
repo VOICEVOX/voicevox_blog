@@ -14,8 +14,8 @@ pnpm install
 # Chromium の動作に必要なライブラリが不足している場合
 # pnpm exec playwright install-deps chromium
 
-# 録画用の Chromium をインストール
-pnpm run generateMovie install-browser
+# Chromium をインストール
+pnpm exec playwright install chromium
 
 # 紹介動画を録画
 pnpm run generateMovie record
