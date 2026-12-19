@@ -31,12 +31,10 @@ export default function AudioSample({
   return (
     <div className="space-y-sm">
       <hr className="vv-hr" />
-      <div>
-        <div className="py-2xs flex flex-wrap items-center justify-center gap-x-2.5 gap-y-[3px]">
-          <div className="w-25">
-            <span className="whitespace-nowrap">音声サンプル</span>
-          </div>
-          <div className="flex gap-[3px]">
+      <div className="flex gap-x-2.5">
+        <div className="flex flex-1 flex-col items-center gap-y-0.75">
+          <span className="whitespace-nowrap">音声サンプル</span>
+          <div className="flex gap-0.75">
             {selectedAudioUrls.map((url, index) => (
               <PlayButton
                 key={index}
@@ -48,18 +46,18 @@ export default function AudioSample({
           </div>
         </div>
         {styles.length > 1 && (
-          <div className="py-2xs flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.75">
-            <div className="w-25">
-              <span className="whitespace-nowrap">スタイル</span>
-            </div>
-            <div className="flex gap-0.75">
-              <StyleDropdown
-                styles={styles}
-                selectedStyle={selectedStyle}
-                setSelectedStyle={setSelectedStyle}
-                characterName={characterName}
-              />
-            </div>
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-y-0.75">
+            <span className="whitespace-nowrap">スタイル</span>
+            {/* 幅に収まらないスタイル名を省略する
+                TODO: 省略はここだけなので呼び出し側で無理やり指定している。
+                Button側で標準動作にするか、コンポーネントのオプションにするか検討する。 */}
+            <StyleDropdown
+              className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
+              styles={styles}
+              selectedStyle={selectedStyle}
+              setSelectedStyle={setSelectedStyle}
+              characterName={characterName}
+            />
           </div>
         )}
       </div>
