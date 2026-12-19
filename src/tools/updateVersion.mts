@@ -72,6 +72,13 @@ if (editorVersion != undefined) {
     `export const APP_VERSION = "${editorVersion}"`,
   );
 }
+if (engineVersion != undefined) {
+  updateFile(
+    "./src/constants/index.ts",
+    /export const ENGINE_VERSION = ".*?"/,
+    `export const ENGINE_VERSION = "${engineVersion}"`,
+  );
+}
 if (nemoVersion != undefined) {
   updateFile(
     "./src/constants/index.ts",
