@@ -114,7 +114,7 @@ export function HummingAudioSample({
           kind="ghost"
         />
       ) : (
-        /* NOTE: スタイルを選択できるカードと文字の大きさ・太さ・位置を揃えるため */
+        /* NOTE: スタイル選択ボタンと文字のスタイルを揃える */
         <p className="vv-button-size-sm flex h-(--vv-button-height) items-center text-(length:--vv-button-font-size) font-(--vv-button-font-weight)">
           {selectedStyle}
         </p>

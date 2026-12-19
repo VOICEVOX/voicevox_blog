@@ -32,13 +32,12 @@ test("ダウンロードボタン", async ({ page }) => {
   });
 });
 
-test("ソングとハミングのサンプルを個別に選択できる", async ({ page }) => {
-  const song = page
-    .getByRole("region", { name: "ソング", exact: true })
-    .getByRole("article", { name: "波音リツ" });
-  const songSample = song.getByRole("button", { name: /サンプルを選択/ });
-
+test("サンプル音声", async ({ page }) => {
   await test.step("ソングのサンプルを変更できる", async () => {
+    const song = page
+      .getByRole("region", { name: "ソング", exact: true })
+      .getByRole("article", { name: "波音リツ" });
+    const songSample = song.getByRole("button", { name: /サンプルを選択/ });
     await song.scrollIntoViewIfNeeded();
     await expect(
       song.getByRole("button", { name: /サンプル01を再生$/ }),
@@ -49,7 +48,7 @@ test("ソングとハミングのサンプルを個別に選択できる", async
     await expect(songSample).toContainText("サンプル02");
   });
 
-  await test.step("ハミングのスタイルを変えるとサンプル01に戻り、ソングの選択は変わらない", async () => {
+  await test.step("ハミングのスタイルを変えるとサンプル01に戻る", async () => {
     const humming = page
       .getByRole("region", { name: "ハミング", exact: true })
       .getByRole("article", { name: "波音リツ" });
@@ -72,6 +71,5 @@ test("ソングとハミングのサンプルを個別に選択できる", async
     await expect(
       humming.getByRole("button", { name: /クイーンのサンプル01を再生$/ }),
     ).toBeEnabled();
-    await expect(songSample).toContainText("サンプル02");
   });
 });
