@@ -34,6 +34,13 @@
   --vv-button-border-width: 1px;
 }
 
+@utility vv-button-kind-ghost {
+  &.vv-button {
+    --vv-button-border-width: 0;
+    --vv-button-bg-color: transparent;
+  }
+}
+
 @utility vv-button-tone-primary {
   --vv-button-bg-color: var(--color-primary);
   --vv-button-fg-color: var(--color-black);

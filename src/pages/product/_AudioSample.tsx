@@ -39,6 +39,7 @@ export default function AudioSample({
             ariaLabel={`${characterInfo.name}のサンプルボイスのスタイルを選択`}
             size="md"
             shape="pill"
+            kind="outline"
             className="mt-xs"
             direction="up"
           />

@@ -13,8 +13,9 @@ export default function OptionDropdown({
   ariaLabel,
   size,
   shape,
+  kind,
+  compact,
   className,
-  triggerClassName,
   direction = "down",
   debugForceOpen = false,
 }: {
@@ -24,8 +25,9 @@ export default function OptionDropdown({
   ariaLabel: string;
   size: "sm" | "md";
   shape: ButtonShape;
+  kind: "outline" | "ghost";
+  compact?: boolean;
   className?: string;
-  triggerClassName?: string;
   direction?: "up" | "down";
   debugForceOpen?: boolean;
 }) {
@@ -61,11 +63,11 @@ export default function OptionDropdown({
         >
           <DropdownMenu.Trigger asChild>
             <Button
-              kind="outline"
+              kind={kind}
               tone="neutral"
               shape={shape}
               size={size}
-              className={triggerClassName}
+              compact={compact}
               aria-label={ariaLabel}
               endIcon={<FontAwesomeIcon icon={faAngleDown} />}
               onMouseEnter={handleTriggerMouseEnter}

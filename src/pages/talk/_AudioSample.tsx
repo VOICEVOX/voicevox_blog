@@ -46,6 +46,7 @@ export default function AudioSample({
               ariaLabel={`${characterName}のサンプルボイスのスタイルを選択`}
               size="md"
               shape="pill"
+              kind="outline"
               className="max-w-full [&_.vv-button-label]:block [&_.vv-button-label]:truncate [&_button]:max-w-full"
             />
           </div>

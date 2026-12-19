@@ -19,10 +19,8 @@ type Props = {
 };
 
 function useAudioSample(audioSamples: Props["audioSamples"]) {
-  const [{ selectedStyle, sampleIndex }, setSelection] = useState({
-    selectedStyle: audioSamples[0].style,
-    sampleIndex: 0,
-  });
+  const [selectedStyle, setSelectedStyle] = useState(audioSamples[0].style);
+  const [sampleIndex, setSampleIndex] = useState(0);
   const selectedAudioSample = audioSamples.find(
     ({ style }) => style === selectedStyle,
   );
@@ -30,29 +28,25 @@ function useAudioSample(audioSamples: Props["audioSamples"]) {
 
   const selectStyle = (style: string) => {
     if (style === selectedStyle) return;
-    setSelection({ selectedStyle: style, sampleIndex: 0 });
-  };
-
-  const selectSample = (sampleIndex: number) => {
-    setSelection({ selectedStyle, sampleIndex });
+    setSelectedStyle(style);
+    setSampleIndex(0);
   };
 
   return {
     selectedStyle,
     selectStyle,
     sampleIndex,
-    selectSample,
+    setSampleIndex,
     urls: selectedAudioSample.urls,
   };
 }
 
 /** ソングのサンプル音声を選んで再生する */
 export function SongAudioSample({ audioSamples, characterName, color }: Props) {
-  const { selectedStyle, selectStyle, sampleIndex, selectSample, urls } =
+  const { selectedStyle, selectStyle, sampleIndex, setSampleIndex, urls } =
     useAudioSample(audioSamples);
   const hasMultipleStyles = audioSamples.length > 1;
   const sampleName = SAMPLE_NAMES[sampleIndex];
-  const triggerClassName = "vv-button-compact border-none bg-transparent";
 
   return (
     <>
@@ -64,7 +58,8 @@ export function SongAudioSample({ audioSamples, characterName, color }: Props) {
           ariaLabel={`${characterName}のソングのスタイルを選択。現在は${selectedStyle}`}
           size="md"
           shape="rounded"
-          triggerClassName={triggerClassName}
+          kind="ghost"
+          compact
         />
       )}
       {urls.length > 0 && (
@@ -80,11 +75,12 @@ export function SongAudioSample({ audioSamples, characterName, color }: Props) {
           <OptionDropdown
             options={SAMPLE_NAMES}
             value={sampleName}
-            onValueChange={(name) => selectSample(SAMPLE_NAMES.indexOf(name))}
+            onValueChange={(name) => setSampleIndex(SAMPLE_NAMES.indexOf(name))}
             ariaLabel={`${characterName}のソングのサンプルを選択。現在は${sampleName}`}
             size="md"
             shape="rounded"
-            triggerClassName={triggerClassName}
+            kind="ghost"
+            compact
           />
         </div>
       )}
@@ -98,11 +94,11 @@ export function HummingAudioSample({
   characterName,
   color,
 }: Props) {
-  const { selectedStyle, selectStyle, sampleIndex, selectSample, urls } =
+  const { selectedStyle, selectStyle, sampleIndex, setSampleIndex, urls } =
     useAudioSample(audioSamples);
 
   const moveSample = (offset: -1 | 1) => {
-    selectSample((sampleIndex + offset + urls.length) % urls.length);
+    setSampleIndex((sampleIndex + offset + urls.length) % urls.length);
   };
 
   return (
@@ -115,7 +111,7 @@ export function HummingAudioSample({
           ariaLabel={`${characterName}のハミングのスタイルを選択。現在は${selectedStyle}`}
           size="sm"
           shape="pill"
-          triggerClassName="border-none bg-transparent"
+          kind="ghost"
         />
       ) : (
         /* NOTE: スタイルを選択できるカードと文字の大きさ・太さ・位置を揃えるため */

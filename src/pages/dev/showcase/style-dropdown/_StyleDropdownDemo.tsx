@@ -27,6 +27,7 @@ function StyleDropdownDemo({
       ariaLabel="デモのサンプルボイスのスタイルを選択"
       size="md"
       shape="pill"
+      kind="outline"
       debugForceOpen={debugForceOpen}
     />
   );
