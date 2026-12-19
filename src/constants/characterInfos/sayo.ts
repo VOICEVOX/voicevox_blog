@@ -6,6 +6,8 @@ const key = "小夜_SAYO" satisfies CharacterKey;
 
 const styles = [
   { name: "ノーマル", id: "normal", type: "talk" },
+  // TODO: 仮の無音サンプルを実際の小夜のソング音声に差し替える
+  { name: "ノーマル", id: "normal", type: "song" },
   { name: "ノーマル", id: "normal", type: "humming" },
 ] satisfies Styles;
 

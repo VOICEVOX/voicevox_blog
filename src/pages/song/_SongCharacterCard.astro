@@ -1,0 +1,48 @@
+---
+import type { CharacterInfo } from "@/constants/type";
+import { getProductPageUrl } from "@/constants/url";
+import { withBaseUrl } from "@/helper";
+import { Image } from "astro:assets";
+import { SongAudioSample } from "./_AudioSample";
+
+interface Props {
+  characterInfo: CharacterInfo;
+}
+
+const { characterInfo } = Astro.props;
+const { name, lightColor, bustupImage, toppageBustupImage } = characterInfo;
+const audioSamples = characterInfo.songVoiceAudios.filter(
+  (audio) => audio.styleType === "song",
+);
+const productUrl = withBaseUrl(getProductPageUrl(characterInfo));
+---
+
+<article
+  aria-label={name}
+  class="flex w-66 max-w-full flex-col overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900"
+>
+  <a href={productUrl}>
+    <div
+      class="aspect-[9/8] overflow-hidden"
+      style={{ backgroundColor: lightColor }}
+    >
+      <Image
+        src={toppageBustupImage ?? bustupImage}
+        alt={name}
+        width={640}
+        class="w-full"
+      />
+    </div>
+  </a>
+  <div class="gap-2xs p-sm sm:p-md flex grow flex-col">
+    <h3 class="text-2xl font-bold">
+      <a class="text-current" href={productUrl}>{name}</a>
+    </h3>
+    <SongAudioSample
+      client:visible
+      audioSamples={audioSamples}
+      characterName={name}
+      color={characterInfo.color}
+    />
+  </div>
+</article>

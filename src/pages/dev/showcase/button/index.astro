@@ -1,6 +1,10 @@
 ---
 import Button from "@/components/ui/Button/index.astro";
-import { faArrowRight, faDownload } from "@fortawesome/free-solid-svg-icons";
+import {
+  faAngleDown,
+  faArrowRight,
+  faDownload,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Showcase from "../_Showcase.astro";
 import { ReactButtonDemo } from "./_ReactButtonDemo.tsx";
@@ -51,6 +55,10 @@ import { ReactButtonDemo } from "./_ReactButtonDemo.tsx";
         <span slot="icon"><FontAwesomeIcon icon={faArrowRight} /></span>
         md
       </Button>
+      <Button kind="outline" tone="neutral" shape="rounded" size="md" compact>
+        <span slot="icon"><FontAwesomeIcon icon={faArrowRight} /></span>
+        md
+      </Button>
     </div>
 
     <div data-theme="dark" class="p-xl rounded-lg bg-black">
@@ -61,6 +69,10 @@ import { ReactButtonDemo } from "./_ReactButtonDemo.tsx";
         <Button kind="solid" tone="white" shape="pill" size="md">
           <span slot="icon"><FontAwesomeIcon icon={faArrowRight} /></span>
           md
+        </Button>
+        <Button kind="ghost" tone="neutral" shape="rounded" size="md" compact>
+          サンプル01
+          <span slot="endIcon"><FontAwesomeIcon icon={faAngleDown} /></span>
         </Button>
       </div>
     </div>

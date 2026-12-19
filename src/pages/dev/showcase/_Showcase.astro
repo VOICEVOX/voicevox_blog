@@ -4,12 +4,13 @@ import "@/styles/global.css";
 interface Props {
   title: string;
   bodyClass?: string;
+  isDark?: boolean;
 }
 
-const { title, bodyClass } = Astro.props;
+const { title, bodyClass, isDark } = Astro.props;
 ---
 
-<html lang="ja">
+<html lang="ja" data-theme={isDark ? "dark" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />

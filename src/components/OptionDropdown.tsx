@@ -1,36 +1,36 @@
 import Button from "@/components/ui/Button/Button";
+import type { ButtonShape } from "@/components/ui/Button/helper";
 import { useAdaptivePopup } from "@/components/ui/popup/useAdaptivePopup";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import React, { useState } from "react";
 
-export function useStyleDropdownController({ styles }: { styles: string[] }) {
-  const [selectedStyle, setSelectedStyle] = useState(
-    styles.length > 0 ? styles[0] : undefined,
-  );
-  return {
-    selectedStyle,
-    setSelectedStyle,
-  };
-}
-
-export default function StyleDropdown({
-  styles,
-  selectedStyle,
-  setSelectedStyle,
-  characterName,
+/** ボタンで選択肢を切り替える */
+export default function OptionDropdown({
+  options,
+  value,
+  onValueChange,
+  ariaLabel,
+  size,
+  shape,
+  kind,
+  compact,
+  className,
   direction = "down",
   debugForceOpen = false,
-  className,
 }: {
-  styles: string[];
-  selectedStyle: string;
-  setSelectedStyle: (style: string) => void;
-  characterName: string;
+  options: string[];
+  value: string;
+  onValueChange: (value: string) => void;
+  ariaLabel: string;
+  size: "sm" | "md";
+  shape: ButtonShape;
+  kind: "outline" | "ghost";
+  compact?: boolean;
+  className?: string;
   direction?: "up" | "down";
   debugForceOpen?: boolean;
-} & React.HTMLAttributes<HTMLDivElement>) {
+}) {
   const isUp = direction === "up";
   const {
     contentRef,
@@ -63,17 +63,18 @@ export default function StyleDropdown({
         >
           <DropdownMenu.Trigger asChild>
             <Button
-              kind="outline"
+              kind={kind}
               tone="neutral"
-              shape="pill"
-              size="md"
-              aria-label={`${characterName}のサンプルボイスのスタイルを選択`}
+              shape={shape}
+              size={size}
+              compact={compact}
+              aria-label={ariaLabel}
               endIcon={<FontAwesomeIcon icon={faAngleDown} />}
               onMouseEnter={handleTriggerMouseEnter}
               onKeyDownCapture={handleTriggerKeyDownCapture}
               onPointerDownCapture={handleTriggerPointerDownCapture}
             >
-              {selectedStyle}
+              {value}
             </Button>
           </DropdownMenu.Trigger>
         </div>
@@ -83,23 +84,23 @@ export default function StyleDropdown({
             ref={contentRef}
             side={isUp ? "top" : "bottom"}
             align="start"
-            className="p-2xs z-(--z-popup) w-max min-w-32 rounded-md bg-white shadow-lg ring-1 ring-black/5"
+            className="p-2xs z-(--z-popup) w-max min-w-32 rounded-md bg-white text-neutral-900 shadow-lg ring-1 ring-black/5 dark:bg-neutral-800 dark:text-white dark:ring-white/10"
             onCloseAutoFocus={handleContentCloseAutoFocus}
             onMouseLeave={(event) => {
               handleHoverLeave(event.relatedTarget);
             }}
           >
             <DropdownMenu.RadioGroup
-              value={selectedStyle}
-              onValueChange={setSelectedStyle}
+              value={value}
+              onValueChange={onValueChange}
             >
-              {styles.map((style) => (
+              {options.map((option) => (
                 <DropdownMenu.RadioItem
-                  key={style}
-                  value={style}
-                  className="vv-status-layer px-md data-[state=checked]:bg-primary block w-full rounded py-1.5 text-left text-sm whitespace-nowrap text-neutral-900 data-[state=checked]:font-semibold"
+                  key={option}
+                  value={option}
+                  className={`vv-status-layer px-md data-[state=checked]:bg-primary block w-full rounded py-1.5 text-left ${size === "sm" ? "text-xs" : "text-sm"} whitespace-nowrap data-[state=checked]:font-semibold data-[state=checked]:text-neutral-900`}
                 >
-                  {style}
+                  {option}
                 </DropdownMenu.RadioItem>
               ))}
             </DropdownMenu.RadioGroup>

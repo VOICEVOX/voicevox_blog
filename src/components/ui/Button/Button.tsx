@@ -7,6 +7,7 @@ type ButtonBaseProps = {
   tone: ButtonTone;
   shape: ButtonShape;
   size: ButtonSize;
+  compact?: boolean;
   className?: string;
   icon?: React.ReactNode;
   endIcon?: React.ReactNode;
@@ -43,6 +44,7 @@ export default function Button(props: AnchorProps | NativeButtonProps) {
       tone,
       shape,
       size,
+      compact,
       className,
       icon,
       endIcon,
@@ -56,6 +58,7 @@ export default function Button(props: AnchorProps | NativeButtonProps) {
       tone,
       shape,
       size,
+      compact,
       withIcon,
       className,
     });
@@ -78,6 +81,7 @@ export default function Button(props: AnchorProps | NativeButtonProps) {
     tone,
     shape,
     size,
+    compact,
     className,
     icon,
     endIcon,
@@ -91,6 +95,7 @@ export default function Button(props: AnchorProps | NativeButtonProps) {
     tone,
     shape,
     size,
+    compact,
     withIcon,
     className,
   });

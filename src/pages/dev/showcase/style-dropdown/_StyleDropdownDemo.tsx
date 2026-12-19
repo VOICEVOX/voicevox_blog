@@ -1,35 +1,34 @@
-import StyleDropdown, {
-  useStyleDropdownController,
-} from "@/components/StyleDropdown";
-import { assertNonNullable } from "@/helper";
+import OptionDropdown from "@/components/OptionDropdown";
+import { useState } from "react";
 
-export function StyleDropdownClosed({ styles }: { styles: string[] }) {
-  const { selectedStyle, setSelectedStyle } = useStyleDropdownController({
-    styles,
-  });
-  assertNonNullable(selectedStyle);
-  return (
-    <StyleDropdown
-      styles={styles}
-      selectedStyle={selectedStyle}
-      setSelectedStyle={setSelectedStyle}
-      characterName="デモ"
-    />
-  );
+type Props = { styles: string[] };
+
+/** スタイル選択を閉じた状態で表示する */
+export function StyleDropdownClosed({ styles }: Props) {
+  return <StyleDropdownDemo styles={styles} />;
 }
 
-export function StyleDropdownOpened({ styles }: { styles: string[] }) {
-  const { selectedStyle, setSelectedStyle } = useStyleDropdownController({
-    styles,
-  });
-  assertNonNullable(selectedStyle);
+/** スタイル選択を開いた状態で表示する */
+export function StyleDropdownOpened({ styles }: Props) {
+  return <StyleDropdownDemo styles={styles} debugForceOpen={true} />;
+}
+
+function StyleDropdownDemo({
+  styles,
+  debugForceOpen,
+}: Props & { debugForceOpen?: boolean }) {
+  const [selectedStyle, setSelectedStyle] = useState(styles[0]);
+
   return (
-    <StyleDropdown
-      styles={styles}
-      selectedStyle={selectedStyle}
-      setSelectedStyle={setSelectedStyle}
-      characterName="デモ"
-      debugForceOpen={true}
+    <OptionDropdown
+      options={styles}
+      value={selectedStyle}
+      onValueChange={setSelectedStyle}
+      ariaLabel="デモのサンプルボイスのスタイルを選択"
+      size="md"
+      shape="pill"
+      kind="outline"
+      debugForceOpen={debugForceOpen}
     />
   );
 }
