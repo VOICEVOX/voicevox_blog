@@ -13,6 +13,7 @@
     "fmt": "eslint --fix --cache && prettier . --write --cache",
     "test:e2e": "cross-env TEST=1 playwright test",
     "generateThumb": "tsx ./src/tools/generateThumb.mts",
+    "generateMovie": "tsx ./src/tools/generateMovie/index.mts",
     "generateLatestDefaultEngineInfos": "tsx ./src/tools/generateLatestDefaultEngineInfos.ts",
     "updateVersion": "tsx ./src/tools/updateVersion.mts",
     "updateMarkdown": "tsx ./src/tools/updateMarkdown.mts",
