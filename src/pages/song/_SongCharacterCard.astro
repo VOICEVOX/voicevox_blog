@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { characterInfo } = Astro.props;
-const { name, lightColor, bustupImage, toppageBustupImage } = characterInfo;
+const { name, lightColor, bustupImage, songBustupImage } = characterInfo;
 const audioSamples = characterInfo.songVoiceAudios.filter(
   (audio) => audio.styleType === "song",
 );
@@ -27,7 +27,7 @@ const productUrl = withBaseUrl(getProductPageUrl(characterInfo));
       style={{ backgroundColor: lightColor }}
     >
       <Image
-        src={toppageBustupImage ?? bustupImage}
+        src={songBustupImage ?? bustupImage}
         alt={name}
         width={640}
         class="w-full"
