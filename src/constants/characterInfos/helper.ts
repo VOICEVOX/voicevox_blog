@@ -2,6 +2,7 @@ import type { Styles } from "../type";
 import {
   bustupImages,
   toppageBustupImages,
+  songBustupImages,
   portraitImages,
   dormitoryAudios,
   dormitoryImages,
@@ -59,6 +60,7 @@ export function getCharacterAssets(key: CharacterKey, styles: Styles) {
   return {
     bustupImage: bustupImages[key],
     toppageBustupImage: toppageBustupImages[key],
+    songBustupImage: songBustupImages[key],
     portraitImage: portraitImages[key],
     talkVoiceAudios: makeTalkVoiceAudios(key, styles),
     songVoiceAudios: makeSongVoiceAudios(key, styles),

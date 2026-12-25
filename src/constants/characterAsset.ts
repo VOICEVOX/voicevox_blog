@@ -27,6 +27,16 @@ export const toppageBustupImages = makeAssetsRecordSingleOptional(
   }),
 );
 
+/** ソングのバストアップ画像。１つもないか、１つある。 */
+export const songBustupImages = makeAssetsRecordSingleOptional(
+  characterKeys,
+  characterEntries,
+  import.meta.glob<ImageMetadata>("@/assets/bustup-images/song/*.png", {
+    eager: true,
+    import: "default",
+  }),
+);
+
 /** 立ち絵画像。必ず１つある。 */
 export const portraitImages = makeAssetsRecordSingle(
   characterKeys,
