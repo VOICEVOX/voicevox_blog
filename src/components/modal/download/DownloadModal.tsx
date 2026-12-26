@@ -229,7 +229,7 @@ export default function DownloadModal() {
               shape="rounded"
               size="md"
             >
-              始め方を見る
+              ダウンロード
             </Button>
           )}
         </>

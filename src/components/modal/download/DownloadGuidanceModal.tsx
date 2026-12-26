@@ -45,7 +45,7 @@ export default function DownloadGuidanceModal() {
   return (
     <ModalShell
       isActive={store.show}
-      title="VOICEVOX の始め方"
+      title="VOICEVOX ダウンロード案内"
       onClose={() => $downloadGuidanceModal.set({ show: false })}
     >
       <div className="space-y-md">
