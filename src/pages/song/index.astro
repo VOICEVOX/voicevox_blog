@@ -142,6 +142,12 @@ const backgroundImageSrc = (await getImage({ src: backgroundImage })).src;
     <section class="py-3xl" aria-labelledby="humming">
       <div class="px-xl mx-auto w-full max-w-6xl">
         <h2 id="humming" class="mb-xl text-3xl font-bold">ハミング</h2>
+        <p class="mb-xl text-xl">
+          喋り声のデータを用いて音声ライブラリを作成し、
+          歌えるキャラクターに歌い方を倣うことで、
+          キャラクターの喋り声に近い声で歌える機能です。
+          キャラクターによっていろんなスタイルで歌うことができます。
+        </p>
         <div class="gap-x-sm gap-y-md flex flex-wrap justify-center">
           {
             hummingCharacterKeys.map((characterKey) => (
@@ -151,20 +157,6 @@ const backgroundImageSrc = (await getImage({ src: backgroundImage })).src;
             ))
           }
         </div>
-      </div>
-    </section>
-
-    <section class="py-3xl">
-      <div class="px-xl mx-auto w-full max-w-5xl">
-        <h2 class="mb-xl text-3xl font-bold">ハミングとは？</h2>
-        <p class="text-xl">
-          喋り声のデータを用いて音声ライブラリを作成し、
-          歌えるキャラクターに歌い方を倣うことで、
-          キャラクターの喋り声に近い声で歌える機能です。
-        </p>
-        <p class="mt-0 text-xl">
-          キャラクターによっていろんなスタイルで歌うことができます。
-        </p>
       </div>
     </section>
 
