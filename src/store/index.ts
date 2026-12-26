@@ -10,6 +10,19 @@ export const $downloadModal = atom<boolean>(false);
 /** ダウンロードモーダルを表示するための属性。この属性を持つ要素がクリックされるとモーダルを表示する */
 export const showDownloadModalAttr = "data-voicevox-show-download-modal";
 
+export type DownloadFile = { url: string; name: string };
+
+/** Zip版・tar.gz版の案内モーダル */
+export const $downloadGuidanceModal = atom<
+  | { show: false }
+  | {
+      show: true;
+      packageType: "Zip" | "tar.gz";
+      editorFile: DownloadFile;
+      engineFiles: DownloadFile[];
+    }
+>({ show: false });
+
 /** Nemoダウンロードモーダル */
 export const $nemoDownloadModal = atom<boolean>(false);
 

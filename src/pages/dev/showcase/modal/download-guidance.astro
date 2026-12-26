@@ -1,0 +1,20 @@
+---
+import DownloadGuidanceModal from "@/components/modal/download/DownloadGuidanceModal";
+import Showcase from "../_Showcase.astro";
+---
+
+<Showcase title="Modal: VOICEVOX の始め方">
+  <DownloadGuidanceModal client:load />
+  <script>
+    import { windowsZipFile } from "@/components/modal/download/DownloadModal";
+    import { $downloadGuidanceModal } from "@/store";
+    import latestDefaultEngineInfos from "public/latestDefaultEngineInfos.json";
+    $downloadGuidanceModal.set({
+      show: true,
+      packageType: "Zip",
+      editorFile: windowsZipFile,
+      engineFiles:
+        latestDefaultEngineInfos.packages["windows-x64-directml"].files,
+    });
+  </script>
+</Showcase>
