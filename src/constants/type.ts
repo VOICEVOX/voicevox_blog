@@ -36,4 +36,5 @@ export type CharacterInfo = {
   dormitoryImages?: ImageMetadata[];
   dormitoryShareImage?: ImageMetadata;
   releaseDate?: string;
+  isSongComingSoon?: boolean;
 };
