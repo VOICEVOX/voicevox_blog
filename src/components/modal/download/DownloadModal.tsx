@@ -25,7 +25,8 @@ type ModeType =
   | "CPU (Intel)"
   | "CPU (x64)"
   | "CPU (arm64)";
-type DownloadInfo = DownloadFile & { engineFiles?: DownloadFile[] };
+type InstallerDownloadInfo = DownloadFile & { engineFiles?: never };
+type ArchiveDownloadInfo = DownloadFile & { engineFiles: DownloadFile[] };
 
 const packageAvailables: Record<OsType, PackageType[]> = {
   Windows: ["インストーラー", "Zip"],
@@ -62,7 +63,11 @@ export default function DownloadModal() {
 
   const downloadUrls: Record<
     OsType,
-    Partial<Record<PackageType, Partial<Record<ModeType, DownloadInfo>>>>
+    {
+      インストーラー?: Partial<Record<ModeType, InstallerDownloadInfo>>;
+      Zip?: Partial<Record<ModeType, ArchiveDownloadInfo>>;
+      "tar.gz"?: Partial<Record<ModeType, ArchiveDownloadInfo>>;
+    }
   > = {
     Windows: {
       インストーラー: {
