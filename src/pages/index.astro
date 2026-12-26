@@ -10,6 +10,7 @@ import EngineGuidanceSection from "./_EngineGuidanceSection.astro";
 import LinkListSection from "./_LinkListSection.astro";
 import OssGuidanceSection from "./_OssGuidanceSection.astro";
 import SoftwareFeature from "./_SoftwareFeature.astro";
+import VoiceLibraryInquirySection from "./_VoiceLibraryInquirySection.astro";
 import CharacterCard from "./talk/_CharacterCard.astro";
 import landingMovieThumb from "./talk/landing-movie-thumb.png";
 import landingMovie from "./talk/landing.mp4";
@@ -105,6 +106,8 @@ const landingMovieThumbUrl = (await getImage({ src: landingMovieThumb })).src;
       <CoreLibrarySection />
 
       <OssGuidanceSection />
+
+      <VoiceLibraryInquirySection />
 
       <LinkListSection />
     </main>

@@ -10,6 +10,7 @@ import { getImage } from "astro:assets";
 import CoreLibrarySection from "../_CoreLibrarySection.astro";
 import EngineGuidanceSection from "../_EngineGuidanceSection.astro";
 import OssGuidanceSection from "../_OssGuidanceSection.astro";
+import VoiceLibraryInquirySection from "../_VoiceLibraryInquirySection.astro";
 import HummingCharacterCard from "./_HummingCharacterCard.astro";
 import SongCharacterCard from "./_SongCharacterCard.astro";
 import {
@@ -172,5 +173,7 @@ const backgroundImageSrc = (await getImage({ src: backgroundImage })).src;
     <CoreLibrarySection />
 
     <OssGuidanceSection />
+
+    <VoiceLibraryInquirySection />
   </main>
 </Base>

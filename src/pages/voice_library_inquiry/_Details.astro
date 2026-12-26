@@ -1,0 +1,29 @@
+---
+import {
+  faChevronDown,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+interface Props {
+  icon: IconDefinition;
+  summary: string;
+}
+
+const { icon, summary } = Astro.props;
+---
+
+<details class="group rounded border border-neutral-200 bg-white">
+  <summary
+    class="vv-status-layer px-md py-sm gap-sm flex cursor-pointer list-none items-center text-left font-bold text-neutral-800"
+  >
+    <span class="text-link">
+      <FontAwesomeIcon icon={icon} />
+    </span>
+    <span class="flex-1">{summary}</span>
+    <span class="text-neutral-500 group-open:rotate-180">
+      <FontAwesomeIcon icon={faChevronDown} />
+    </span>
+  </summary>
+  <slot />
+</details>

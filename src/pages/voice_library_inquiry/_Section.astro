@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section>
+  <div class="mb-md">
+    <h2 class="pb-xs gap-sm relative inline-flex items-center">
+      <span class="bg-primary size-3 shrink-0 rotate-45" aria-hidden="true"
+      ></span>
+      <span class="text-2xl font-bold text-neutral-800">{title}</span>
+      <span
+        class="bg-primary absolute bottom-0 left-1/2 h-0.5 w-9 -translate-x-1/2 rounded-sm opacity-65"
+        aria-hidden="true"></span>
+    </h2>
+  </div>
+  <div class="py-2xl px-xl rounded-2xl bg-green-50">
+    <slot />
+  </div>
+</section>

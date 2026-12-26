@@ -60,4 +60,9 @@ test.describe("screenshots", () => {
     await gotoAndWait(page, "/update_history/");
     await takeScreenshots(page, { fromBottom: true });
   });
+
+  test("voice_library_inquiry", async ({ page }) => {
+    await gotoAndWait(page, "/voice_library_inquiry/");
+    await takeScreenshots(page);
+  });
 });

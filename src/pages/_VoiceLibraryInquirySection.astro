@@ -1,0 +1,32 @@
+---
+interface Props {
+  class?: string;
+}
+
+import { withBaseUrl } from "@/helper";
+
+const { class: className } = Astro.props;
+---
+
+<section class="py-3xl">
+  <div class={`${className} max-w-5xl mx-auto px-md flex flex-col`}>
+    <h2
+      id="voice_library_inquiry"
+      class="vv-anchor-offset-4 mb-xl text-3xl font-bold"
+    >
+      <a href="#voice_library_inquiry" class="text-neutral-950 dark:text-white">
+        キャラクター音声ライブラリ制作のご相談
+      </a>
+    </h2>
+    <p class="text-xl">
+      VOICEVOX
+      の音声ライブラリ制作は、個人・法人を問わずいつでもご相談いただけます。
+    </p>
+    <p class="text-xl">
+      詳しくは&nbsp;<a
+        href={withBaseUrl("/voice_library_inquiry/")}
+        class="vv-link">音声ライブラリ制作のご案内</a
+      >&nbsp;をご参照ください。
+    </p>
+  </div>
+</section>

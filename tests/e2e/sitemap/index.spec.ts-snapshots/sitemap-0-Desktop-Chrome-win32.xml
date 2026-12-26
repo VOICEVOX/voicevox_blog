@@ -765,4 +765,9 @@
             https://voicevox.hiroshiba.jp/update_history/
         </loc>
     </url>
+    <url>
+        <loc>
+            https://voicevox.hiroshiba.jp/voice_library_inquiry/
+        </loc>
+    </url>
 </urlset>
