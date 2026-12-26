@@ -45,11 +45,21 @@ console.log(`nemo_version: ${nemoVersion}`);
 if (editorVersion != undefined) {
   updateFile(
     "./README.md",
+    /EDITOR_VERSION=".*?"/,
+    `EDITOR_VERSION="${editorVersion}"`,
+  );
+  updateFile(
+    "./README.md",
     /editor_tag=".*?"/,
     `editor_tag="${editorVersion}"`,
   );
 }
 if (engineVersion != undefined) {
+  updateFile(
+    "./README.md",
+    /ENGINE_VERSION=".*?"/,
+    `ENGINE_VERSION="${engineVersion}"`,
+  );
   updateFile(
     "./README.md",
     /engine_tag=".*?"/,
@@ -59,8 +69,20 @@ if (engineVersion != undefined) {
 if (resourceVersion != undefined) {
   updateFile(
     "./README.md",
+    /RESOURCE_VERSION=".*?"/,
+    `RESOURCE_VERSION="${resourceVersion}"`,
+  );
+  updateFile(
+    "./README.md",
     /resource_tag=".*?"/,
     `resource_tag="${resourceVersion}"`,
+  );
+}
+if (nemoVersion != undefined) {
+  updateFile(
+    "./README.md",
+    /NEMO_VERSION=".*?"/,
+    `NEMO_VERSION="${nemoVersion}"`,
   );
 }
 
