@@ -2,16 +2,17 @@
 import Button from "@/components/ui/Button/index.astro";
 import Base from "@/layouts/Base.astro";
 import {
+  faChevronDown,
   faCircleCheck,
   faCircleQuestion,
-  faChevronDown,
   faEnvelope,
   faListCheck,
   faPaperPlane,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-const formUrl = "https://forms.gle/cgGXtsu8oP4GXGn7A";
+const formUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdLT7a9IKGCxO1gmC0VFI_TvgdyO24WuZym1XefC-QSo0XgOQ/viewform";
 const contactMail = "voicevox.info@gmail.com";
 
 const steps = [
@@ -21,7 +22,7 @@ const steps = [
   },
   {
     title: "審査",
-    body: "VOICEVOX 運営にていただいた内容を審査いたします。",
+    body: "お送りいただいた内容をもとに、VOICEVOX 運営が審査いたします。",
   },
   {
     title: "ご連絡",
@@ -54,7 +55,7 @@ const preparations = [
     items: [
       "キャラクター設定の概要",
       "立ち絵などビジュアルのリンク",
-      "キャラクターの利用規約のリンク",
+      "キャラクターの利用規約",
     ],
   },
   {
@@ -92,8 +93,16 @@ const faqs = [
     a: "ご相談いただけます。ご用意できない項目は「なし」とご記入ください。",
   },
   {
+    q: "審査ではどのような点が重視されますか？",
+    a: "音声やキャラクターの魅力、VOICEVOX への参加を希望する理由、参加後の活動・今後の計画などをもとに審査します。これまでの活動実績だけでなく、今後どのような活動を予定されているかもぜひお聞かせください。",
+  },
+  {
     q: "トークとソング、どちらか一方のみの制作もご相談できますか？",
-    a: "ご相談いただけます。トーク・ソングのいずれか一方でも、両方でもご相談いただけます。",
+    a: "トークのみ、ソングのみ、両方の制作についてご相談いただけます。",
+  },
+  {
+    q: "音声ライブラリの制作にはどのくらいの費用がかかりますか？",
+    a: "基本費用は税込15万円です。トークのみ・ソングのみ・両方のいずれの場合も基本費用は同じです。※1 現在、ソングを含む音声ライブラリを制作される方は基本費用を無料としています。※2 収録音源の状態や制作に必要な作業により、別途データ整備費用がかかる場合があります。その際は作業内容と金額を事前にご案内します。",
   },
   {
     q: "個人と法人でご相談の手続きは違いますか？",
@@ -104,7 +113,7 @@ const faqs = [
 
 <Base
   title="VOICEVOX 音声ライブラリ制作について | VOICEVOX"
-  description="VOICEVOX 音声ライブラリの制作に関するご相談を受け付けています。個人・法人のいずれの方からもご相談いただけます。"
+  description="VOICEVOX 音声ライブラリの制作に関するご相談を受け付けています。個人・法人を問わずご相談いただけます。"
 >
   <main class="py-4xl">
     <div class="px-md mx-auto max-w-5xl text-center">
@@ -118,13 +127,13 @@ const faqs = [
       </h1>
 
       <div class="space-y-4xl">
-        <div class="space-y-xs mx-auto max-w-2xl">
+        <div class="space-y-xs mx-auto max-w-3xl">
           <p class="text-lg text-black">
             VOICEVOX
             音声ライブラリの制作について、いつでもご相談を受け付けています。
           </p>
           <p class="text-lg text-black">
-            個人・法人のいずれの方でも、キャラクターの実績を問わずご相談いただけます。
+            個人・法人を問わず、キャラクターにまだ活動実績がなくてもご相談いただけます。
           </p>
         </div>
 
@@ -281,7 +290,7 @@ const faqs = [
             <div class="mx-auto max-w-2xl">
               <div class="space-y-xs">
                 <p class="text-lg text-black">
-                  ご相談内容は VOICEVOX 運営で拝見いたします。
+                  ご相談内容は VOICEVOX 運営にて確認いたします。
                 </p>
                 <p class="text-lg text-black">
                   お預かりした情報は、ご返信および確認に必要な範囲でのみ利用いたします。
@@ -300,7 +309,7 @@ const faqs = [
                   <span slot="icon">
                     <FontAwesomeIcon icon={faPaperPlane} />
                   </span>
-                  企画提出フォームへ
+                  相談フォームへ
                 </Button>
               </div>
               <p class="text-lg text-black">
