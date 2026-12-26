@@ -7,30 +7,25 @@ import { $downloadGuidanceModal, type DownloadFile } from "@/store";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useStore } from "@nanostores/react";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 
 export default function DownloadGuidanceModal() {
   const store = useStore($downloadGuidanceModal);
-  const [clickedUrls, setClickedUrls] = useState(new Set<string>());
   if (!store.show) return undefined;
 
   const { packageType, editorFile, engineFiles } = store;
   const isSplit = engineFiles.length > 1;
 
   const downloadButton = (file: DownloadFile, name: string, label: string) => {
-    const clicked = clickedUrls.has(file.url);
     return (
       <Button
         href={file.url}
         target="_blank"
         rel="noreferrer"
         download={file.name}
-        onClickCapture={() =>
-          setClickedUrls(new Set(clickedUrls).add(file.url))
-        }
         aria-label={`${name}をダウンロード`}
-        kind={clicked ? "outline" : "solid"}
-        tone={clicked ? "neutral" : "primary"}
+        kind="solid"
+        tone="primary"
         shape="pill"
         size="md"
         compact
