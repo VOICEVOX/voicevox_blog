@@ -31,3 +31,45 @@ test("ダウンロードボタン", async ({ page }) => {
     await expect(modal).toContainText("VOICEVOX ダウンロード");
   });
 });
+
+test("サンプル音声", async ({ page }) => {
+  await test.step("ソングのサンプルを変更できる", async () => {
+    const song = page
+      .getByRole("region", { name: "ソング", exact: true })
+      .getByRole("article", { name: "波音リツ" });
+    const songSample = song.getByRole("button", { name: /サンプルを選択/ });
+    await song.scrollIntoViewIfNeeded();
+    await expect(
+      song.getByRole("button", { name: /サンプル01を再生$/ }),
+    ).toBeEnabled();
+
+    await songSample.press("Enter");
+    await page.getByRole("menuitemradio", { name: "サンプル02" }).click();
+    await expect(songSample).toContainText("サンプル02");
+  });
+
+  await test.step("ハミングのスタイルを変えるとサンプル01に戻る", async () => {
+    const humming = page
+      .getByRole("region", { name: "ハミング", exact: true })
+      .getByRole("article", { name: "波音リツ" });
+    await humming.scrollIntoViewIfNeeded();
+    await expect(
+      humming.getByRole("button", { name: /ノーマルのサンプル01を再生$/ }),
+    ).toBeEnabled();
+
+    await humming
+      .getByRole("button", { name: "次のサンプル音声へ" })
+      .press("Enter");
+    await expect(
+      humming.getByRole("button", { name: /ノーマルのサンプル02を再生$/ }),
+    ).toBeEnabled();
+
+    await humming
+      .getByRole("button", { name: /スタイルを選択/ })
+      .press("Enter");
+    await page.getByRole("menuitemradio", { name: "クイーン" }).click();
+    await expect(
+      humming.getByRole("button", { name: /クイーンのサンプル01を再生$/ }),
+    ).toBeEnabled();
+  });
+});

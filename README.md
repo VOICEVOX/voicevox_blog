@@ -23,7 +23,7 @@ pnpm start
 
 ## deploy
 
-Github Workflowの`build-and-deploy.yml`を`workflow_dispatch`してデプロイします。
+Github Workflowの`build_and_deploy.yml`を`workflow_dispatch`してデプロイします。
 
 ### プレビュー版
 
@@ -42,12 +42,14 @@ pnpm run preview-build
 コードの更新
 
 ```bash
-EDITOR_VERSION="0.25.2"
-RESOURCE_VERSION="0.25.2"
-NEMO_VERSION="0.24.0"
+EDITOR_VERSION="0.26.3"
+ENGINE_VERSION="0.26.2"
+RESOURCE_VERSION="0.26.1"
+NEMO_VERSION="0.26.0"
 
 pnpm run updateVersion \
   --editor_version="$EDITOR_VERSION" \
+  --engine_version="$ENGINE_VERSION" \
   --resource_version="$RESOURCE_VERSION" \
   --nemo_version="$NEMO_VERSION"
 ```
@@ -55,10 +57,13 @@ pnpm run updateVersion \
 リソースの更新
 
 ```bash
-editor_tag="0.25.2"
+editor_tag="0.26.3"
 editor_url="https://raw.githubusercontent.com/VOICEVOX/voicevox/$editor_tag"
 
-resource_tag="0.25.2"
+engine_tag="0.26.2"
+engine_url="https://raw.githubusercontent.com/VOICEVOX/voicevox_engine/$engine_tag"
+
+resource_tag="0.26.1"
 resource_url="https://raw.githubusercontent.com/VOICEVOX/voicevox_resource/$resource_tag"
 
 # 規約
@@ -79,12 +84,18 @@ curl -s "$editor_url/public/updateInfos.json" \
   >public/updateInfos.json
 cp public/updateInfos.json src/data/updateInfos.json  # 0.22までsrc/dataディレクトリだったので、しばらくはコピーする
 
+# デフォルトエンジンの変更履歴
+curl -s "$engine_url/resources/engine_manifest_assets/update_infos.json" \
+  >public/defaultEngineUpdateInfos.json
+
 # デフォルトエンジンの更新情報
 pnpm run generateLatestDefaultEngineInfos \
   --github_release_url="https://api.github.com/repos/VOICEVOX/voicevox_engine/releases" \
+  --version="$engine_tag" \
   --output_path="public/latestDefaultEngineInfos.json"
 pnpm run generateLatestDefaultEngineInfos \
   --github_release_url="https://api.github.com/repos/VOICEVOX/voicevox_nemo_engine/releases" \
+  --version="$NEMO_VERSION" \
   --output_path="public/nemoLatestDefaultEngineInfos.json"
 ```
 
@@ -119,20 +130,40 @@ pnpm start
 pnpm run generateThumb
 ```
 
+## トップページの紹介動画の更新
+
+GitHub Actions では、以下の手順で紹介動画とサムネイルを更新できます。
+
+1. フォークしたリポジトリの設定で GitHub Actions を有効にします。
+2. GitHub の Actions タブから「Generate movie」ワークフローを選択し、「Run workflow」をクリックします。
+3. 更新したい作業ブランチを選択して実行します。
+
+   gh コマンドでも実行できます。
+
+   ```bash
+   gh workflow run generate_movie.yml -R (ユーザー名)/voicevox_blog --ref (ブランチ名)
+   ```
+
+4. Github Workflow が完了すると、更新された紹介動画とサムネイルが選択したブランチにコミットされます。
+5. 更新された動画とサムネイルを確認し、プルリクエストを作成します。
+
+詳しくは[録画ツールの README](src/tools/generateMovie/README.md) を参照してください。
+
 ## キャラクター追加方法
 
 1. `src/constants/characterEntry.ts`にキー追加
-2. リソースを追加
+2. `src/pages/dormitory/index.astro`にキャラクターを追加
+3. リソースを追加
    - `src/assets/talk-audios`にトーク系音声サンプル
    - `src/assets/dormitory-audios`にボイボ寮音声サンプル
    - `src/assets/song-audios`にソング系音声サンプル
    - `src/assets/portrait-images`に立ち絵
    - `src/assets/bustup-images`にバストアップイラスト
-   - `src/constants/characterInfos.ts`にキャラクター情報追加
+   - `src/constants/characterInfos/`にキャラクター情報追加
    - `src/constants/characterInfo.ts`にキャラクター情報import
    - 呼び方・製品ページサムネ・ボイボ寮サムネ
-3. バージョンを更新
-4. デプロイ
+4. バージョンを更新
+5. デプロイ
 
 ## テスト
 
@@ -188,9 +219,8 @@ pnpm run test:e2e --ui # 開発時は UI モードが便利
 ##### Github Actions で更新する場合
 
 1. フォークしたリポジトリの設定で GitHub Actions を有効にします。
-2. リポジトリの設定の Actions > General > Workflow permissions で Read and write permissions を選択します。
-3. GitHub の Actions タブから「Test」ワークフローを選択し、「Run workflow」をクリックします。
-4. 更新したいブランチを選択し、「スナップショットを更新する」にチェックを入れて実行します。
+2. GitHub の Actions タブから「Test」ワークフローを選択し、「Run workflow」をクリックします。
+3. 更新したいブランチを選択し、「スナップショットを更新する」にチェックを入れて実行します。
 
    gh コマンドでも実行できます。
 
@@ -198,8 +228,8 @@ pnpm run test:e2e --ui # 開発時は UI モードが便利
    gh workflow run test.yml -R (ユーザー名)/voicevox_blog --ref (ブランチ名) -f update_snapshots=true
    ```
 
-5. Github Workflow が完了すると、更新されたスクリーンショットがコミットされます。
-6. プルした後、空コミットをプッシュしてテストを再実行します。
+4. Github Workflow が完了すると、更新されたスクリーンショットがコミットされます。
+5. プルした後、空コミットをプッシュしてテストを再実行します。
 
    ```bash
    git commit --allow-empty -m "（テストを再実行）"

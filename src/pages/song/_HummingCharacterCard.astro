@@ -1,0 +1,43 @@
+---
+import type { CharacterInfo } from "@/constants/type";
+import { getProductPageUrl } from "@/constants/url";
+import { withBaseUrl } from "@/helper";
+import { Image } from "astro:assets";
+import { HummingAudioSample } from "./_AudioSample";
+
+interface Props {
+  characterInfo: CharacterInfo;
+}
+
+const { characterInfo } = Astro.props;
+const { name, lightColor, bustupImage } = characterInfo;
+const audioSamples = characterInfo.songVoiceAudios.filter(
+  (audio) => audio.styleType === "humming",
+);
+const productUrl = withBaseUrl(getProductPageUrl(characterInfo));
+---
+
+<article
+  aria-label={name}
+  class="flex w-43 flex-col overflow-hidden rounded-lg bg-neutral-800"
+>
+  <a href={productUrl} class="px-sm pt-sm">
+    <div
+      class="aspect-[9/8] overflow-hidden rounded-lg"
+      style={{ backgroundColor: lightColor }}
+    >
+      <Image src={bustupImage} alt={name} width={256} class="w-full" />
+    </div>
+  </a>
+  <div class="gap-2xs p-sm flex grow flex-col items-center text-center">
+    <h3 class="-mx-xs self-stretch text-base font-bold">
+      <a class="text-current" href={productUrl}>{name}</a>
+    </h3>
+    <HummingAudioSample
+      client:visible
+      audioSamples={audioSamples}
+      characterName={name}
+      color={characterInfo.color}
+    />
+  </div>
+</article>

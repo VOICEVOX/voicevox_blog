@@ -1,0 +1,72 @@
+name: Generate movie
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04 # NOTE: Playwright 1.59.1 は Ubuntu 26.04 で Chromium を取得できない。
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup environment
+        uses: ./.github/actions/setup-environment
+
+      - name: Setup recording dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y 7zip ffmpeg
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Record landing movie
+        run: pnpm run generateMovie record --output-dir "$RUNNER_TEMP/landing-movie"
+
+      - name: Upload landing movie and thumbnail
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: landing-movie
+          path: |
+            ${{ runner.temp }}/landing-movie/landing.mp4
+            ${{ runner.temp }}/landing-movie/landing-movie-thumb.png
+          if-no-files-found: error
+          overwrite: true
+
+  commit:
+    needs: record
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Download landing movie and thumbnail
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: landing-movie
+          path: ${{ runner.temp }}/landing-movie
+
+      - name: Commit and push landing movie
+        run: |
+          cp "$RUNNER_TEMP/landing-movie/landing.mp4" src/pages/talk/
+          cp "$RUNNER_TEMP/landing-movie/landing-movie-thumb.png" src/pages/talk/
+          git add src/pages/talk/landing.mp4 src/pages/talk/landing-movie-thumb.png
+
+          if git diff --cached --quiet; then
+            echo "動画とサムネイルに差分がありません。"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "（トップページの紹介動画を更新）"
+          git push origin "HEAD:$GITHUB_REF"

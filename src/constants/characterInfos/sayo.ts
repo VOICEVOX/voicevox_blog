@@ -6,6 +6,7 @@ const key = "小夜_SAYO" satisfies CharacterKey;
 
 const styles = [
   { name: "ノーマル", id: "normal", type: "talk" },
+  { name: "ノーマル", id: "normal", type: "song" },
   { name: "ノーマル", id: "normal", type: "humming" },
 ] satisfies Styles;
 
