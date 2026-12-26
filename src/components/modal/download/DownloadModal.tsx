@@ -3,8 +3,13 @@ import Selector from "./Selector";
 import Button from "@/components/ui/Button/Button";
 import { APP_VERSION } from "@/constants";
 import { ensureNotNullish, withBaseUrl } from "@/helper";
-import { $downloadModal } from "@/store";
+import {
+  $downloadGuidanceModal,
+  $downloadModal,
+  type DownloadFile,
+} from "@/store";
 import { useStore } from "@nanostores/react";
+import latestDefaultEngineInfos from "public/latestDefaultEngineInfos.json";
 import { useEffect, useState } from "react";
 
 type OsType = "Windows" | "Mac" | "Linux";
@@ -20,6 +25,7 @@ type ModeType =
   | "CPU (Intel)"
   | "CPU (x64)"
   | "CPU (arm64)";
+type DownloadInfo = DownloadFile & { engineFiles?: DownloadFile[] };
 
 const packageAvailables: Record<OsType, PackageType[]> = {
   Windows: ["インストーラー", "Zip"],
@@ -45,18 +51,18 @@ const modeAvailables: Record<
   },
 };
 
+export const windowsZipFile: DownloadFile = {
+  url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-windows-${APP_VERSION}.zip`,
+  name: `VOICEVOX.${APP_VERSION}.Windows.zip`,
+};
+
 export default function DownloadModal() {
   const isActive = useStore($downloadModal);
   const hide = () => $downloadModal.set(false);
 
   const downloadUrls: Record<
     OsType,
-    Partial<
-      Record<
-        PackageType,
-        Partial<Record<ModeType, { url: string; name: string }>>
-      >
-    >
+    Partial<Record<PackageType, Partial<Record<ModeType, DownloadInfo>>>>
   > = {
     Windows: {
       インストーラー: {
@@ -67,12 +73,14 @@ export default function DownloadModal() {
       },
       Zip: {
         "GPU / CPU": {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-windows-directml-${APP_VERSION}.zip`,
-          name: `VOICEVOX.${APP_VERSION}.Windows.zip`,
+          ...windowsZipFile,
+          engineFiles:
+            latestDefaultEngineInfos.packages["windows-x64-directml"].files,
         },
         CPU: {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-windows-cpu-${APP_VERSION}.zip`,
-          name: `VOICEVOX-CPU.${APP_VERSION}.Windows.zip`,
+          ...windowsZipFile,
+          engineFiles:
+            latestDefaultEngineInfos.packages["windows-x64-cpu"].files,
         },
       },
     },
@@ -89,12 +97,15 @@ export default function DownloadModal() {
       },
       Zip: {
         "CPU (Apple)": {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-macos-cpu-arm64-${APP_VERSION}.zip`,
-          name: `VOICEVOX-CPU-arm64.${APP_VERSION}.Mac.zip`,
+          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-macos-arm64-${APP_VERSION}.zip`,
+          name: `VOICEVOX-arm64.${APP_VERSION}.Mac.zip`,
+          engineFiles:
+            latestDefaultEngineInfos.packages["macos-arm64-cpu"].files,
         },
         "CPU (Intel)": {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-macos-cpu-x64-${APP_VERSION}.zip`,
-          name: `VOICEVOX-CPU-x64.${APP_VERSION}.Mac.zip`,
+          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-macos-x64-${APP_VERSION}.zip`,
+          name: `VOICEVOX-x64.${APP_VERSION}.Mac.zip`,
+          engineFiles: latestDefaultEngineInfos.packages["macos-x64-cpu"].files,
         },
       },
     },
@@ -111,12 +122,15 @@ export default function DownloadModal() {
       },
       "tar.gz": {
         "CPU (x64)": {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-linux-cpu-x64-${APP_VERSION}.tar.gz`,
-          name: `VOICEVOX-CPU-X64.${APP_VERSION}.Linux.tar.gz`,
+          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-linux-${APP_VERSION}.tar.gz`,
+          name: `VOICEVOX-X64.${APP_VERSION}.Linux.tar.gz`,
+          engineFiles: latestDefaultEngineInfos.packages["linux-x64-cpu"].files,
         },
         "CPU (arm64)": {
-          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-linux-cpu-arm64-${APP_VERSION}.tar.gz`,
-          name: `VOICEVOX-CPU-ARM64.${APP_VERSION}.Linux.tar.gz`,
+          url: `https://github.com/VOICEVOX/voicevox/releases/download/${APP_VERSION}/voicevox-linux-arm64-${APP_VERSION}.tar.gz`,
+          name: `VOICEVOX-ARM64.${APP_VERSION}.Linux.tar.gz`,
+          engineFiles:
+            latestDefaultEngineInfos.packages["linux-arm64-cpu"].files,
         },
       },
     },
@@ -187,18 +201,37 @@ export default function DownloadModal() {
           >
             利用規約
           </Button>
-          <Button
-            href={downloadInfo.url}
-            target="_blank"
-            rel="noreferrer"
-            download={downloadInfo.name}
-            kind="solid"
-            tone="primary"
-            shape="rounded"
-            size="md"
-          >
-            ダウンロード
-          </Button>
+          {selectedOrDefaultPackage === "インストーラー" ? (
+            <Button
+              href={downloadInfo.url}
+              target="_blank"
+              rel="noreferrer"
+              download={downloadInfo.name}
+              kind="solid"
+              tone="primary"
+              shape="rounded"
+              size="md"
+            >
+              ダウンロード
+            </Button>
+          ) : (
+            <Button
+              onClick={() =>
+                $downloadGuidanceModal.set({
+                  show: true,
+                  packageType: selectedOrDefaultPackage,
+                  editorFile: downloadInfo,
+                  engineFiles: ensureNotNullish(downloadInfo.engineFiles),
+                })
+              }
+              kind="solid"
+              tone="primary"
+              shape="rounded"
+              size="md"
+            >
+              始め方を見る
+            </Button>
+          )}
         </>
       }
     >
