@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "packages": {
     "windows-x64-cpu": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "CPU",
         "hint": "CPUで音声を生成します",
@@ -10,14 +10,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-windows-cpu-0.26.2.vvpp",
-          "name": "voicevox_engine-windows-cpu-0.26.2.vvpp",
-          "size": 1986613433
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-windows-cpu-0.27.0.001.vvppp",
+          "name": "voicevox_engine-windows-cpu-0.27.0.001.vvppp",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-windows-cpu-0.27.0.002.vvppp",
+          "name": "voicevox_engine-windows-cpu-0.27.0.002.vvppp",
+          "size": 43055128
         }
       ]
     },
     "windows-x64-directml": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "GPU / CPU",
         "hint": "DirectML対応のGPUでも音声を生成できます",
@@ -26,19 +31,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-windows-directml-0.26.2.001.vvppp",
-          "name": "voicevox_engine-windows-directml-0.26.2.001.vvppp",
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-windows-directml-0.27.0.001.vvppp",
+          "name": "voicevox_engine-windows-directml-0.27.0.001.vvppp",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-windows-directml-0.26.2.002.vvppp",
-          "name": "voicevox_engine-windows-directml-0.26.2.002.vvppp",
-          "size": 4592844
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-windows-directml-0.27.0.002.vvppp",
+          "name": "voicevox_engine-windows-directml-0.27.0.002.vvppp",
+          "size": 53331455
         }
       ]
     },
     "macos-x64-cpu": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "CPU",
         "hint": "CPUで音声を生成します",
@@ -47,19 +52,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-macos-x64-0.26.2.001.vvppp",
-          "name": "voicevox_engine-macos-x64-0.26.2.001.vvppp",
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-macos-x64-0.27.0.001.vvppp",
+          "name": "voicevox_engine-macos-x64-0.27.0.001.vvppp",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-macos-x64-0.26.2.002.vvppp",
-          "name": "voicevox_engine-macos-x64-0.26.2.002.vvppp",
-          "size": 690606
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-macos-x64-0.27.0.002.vvppp",
+          "name": "voicevox_engine-macos-x64-0.27.0.002.vvppp",
+          "size": 49517605
         }
       ]
     },
     "macos-arm64-cpu": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "CPU",
         "hint": "CPUで音声を生成します",
@@ -68,14 +73,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-macos-arm64-0.26.2.vvpp",
-          "name": "voicevox_engine-macos-arm64-0.26.2.vvpp",
-          "size": 1986721840
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-macos-arm64-0.27.0.001.vvppp",
+          "name": "voicevox_engine-macos-arm64-0.27.0.001.vvppp",
+          "size": 1992294400
+        },
+        {
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-macos-arm64-0.27.0.002.vvppp",
+          "name": "voicevox_engine-macos-arm64-0.27.0.002.vvppp",
+          "size": 43226628
         }
       ]
     },
     "linux-x64-cpu": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "CPU",
         "hint": "CPUで音声を生成します",
@@ -84,19 +94,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-cpu-x64-0.26.2.001.vvppp",
-          "name": "voicevox_engine-linux-cpu-x64-0.26.2.001.vvppp",
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-cpu-x64-0.27.0.001.vvppp",
+          "name": "voicevox_engine-linux-cpu-x64-0.27.0.001.vvppp",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-cpu-x64-0.26.2.002.vvppp",
-          "name": "voicevox_engine-linux-cpu-x64-0.26.2.002.vvppp",
-          "size": 13519736
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-cpu-x64-0.27.0.002.vvppp",
+          "name": "voicevox_engine-linux-cpu-x64-0.27.0.002.vvppp",
+          "size": 62132130
         }
       ]
     },
     "linux-x64-cuda": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "GPU(CUDA)",
         "hint": "CUDA対応のNVIDIA製GPUでも音声を生成できます",
@@ -104,19 +114,19 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-nvidia-0.26.2.001.vvppp",
-          "name": "voicevox_engine-linux-nvidia-0.26.2.001.vvppp",
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-nvidia-0.27.0.001.vvppp",
+          "name": "voicevox_engine-linux-nvidia-0.27.0.001.vvppp",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-nvidia-0.26.2.002.vvppp",
-          "name": "voicevox_engine-linux-nvidia-0.26.2.002.vvppp",
-          "size": 1624929083
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-nvidia-0.27.0.002.vvppp",
+          "name": "voicevox_engine-linux-nvidia-0.27.0.002.vvppp",
+          "size": 1673539517
         }
       ]
     },
     "linux-arm64-cpu": {
-      "version": "0.26.2",
+      "version": "0.27.0",
       "displayInfo": {
         "label": "CPU",
         "hint": "CPUで音声を生成します",
@@ -125,14 +135,14 @@
       },
       "files": [
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-cpu-arm64-0.26.2.001.vvppp",
-          "name": "voicevox_engine-linux-cpu-arm64-0.26.2.001.vvppp",
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-cpu-arm64-0.27.0.001.vvppp",
+          "name": "voicevox_engine-linux-cpu-arm64-0.27.0.001.vvppp",
           "size": 1992294400
         },
         {
-          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.26.2/voicevox_engine-linux-cpu-arm64-0.26.2.002.vvppp",
-          "name": "voicevox_engine-linux-cpu-arm64-0.26.2.002.vvppp",
-          "size": 8375835
+          "url": "https://github.com/VOICEVOX/voicevox_engine/releases/download/0.27.0/voicevox_engine-linux-cpu-arm64-0.27.0.002.vvppp",
+          "name": "voicevox_engine-linux-cpu-arm64-0.27.0.002.vvppp",
+          "size": 57447379
         }
       ]
     }
