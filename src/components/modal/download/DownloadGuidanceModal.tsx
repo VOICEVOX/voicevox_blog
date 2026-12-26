@@ -108,7 +108,8 @@ export default function DownloadGuidanceModal() {
           </h3>
           <p className="text-base text-black">
             起動時に「エンジンのセットアップ」が表示されたら
-            <br />「<b>ファイルからインストールする</b>」を選択
+            <br />
+            <b>ファイルからインストールする</b>を選択
           </p>
         </div>
       </div>
