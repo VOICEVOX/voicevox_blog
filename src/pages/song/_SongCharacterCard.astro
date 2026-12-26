@@ -36,9 +36,16 @@ const productUrl = withBaseUrl(getProductPageUrl(characterInfo));
     </div>
   </a>
   <div class="gap-2xs p-sm sm:p-md flex grow flex-col">
-    <h3 class="text-2xl font-bold">
-      <a class="text-current" href={productUrl}>{name}</a>
-    </h3>
+    <div class="gap-xs flex flex-wrap items-center">
+      <h3 class="text-2xl font-bold">
+        <a class="text-current" href={productUrl}>{name}</a>
+      </h3>
+      {
+        characterInfo.isSongComingSoon && (
+          <p class="text-sm font-semibold text-red-400">Coming Soon</p>
+        )
+      }
+    </div>
     <SongAudioSample
       client:visible
       audioSamples={audioSamples}

@@ -28,5 +28,6 @@ export default {
   ],
   policyUrl: "https://316soramegu.wixsite.com/sayo-official/guideline",
   detailUrl: "https://316soramegu.wixsite.com/sayo-official",
+  isSongComingSoon: true,
   ...getCharacterAssets(key, styles),
 } satisfies CharacterInfo;
