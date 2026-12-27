@@ -145,7 +145,7 @@ export default function DownloadNemoModal() {
           <br />
           ダウンロードした .vvpp ファイルをダブルクリックするか
           <br />
-          「エンジン」→「エンジンの管理」で Nemo 音声を追加できます。
+          「エンジン」→「マルチエンジンの管理」で Nemo 音声を追加できます。
         </p>
       </div>
     </ModalShell>
