@@ -3,6 +3,7 @@
  */
 import ModalShell from "../ModalShell";
 import Button from "@/components/ui/Button/Button";
+import { withBaseUrl } from "@/helper";
 import { $downloadGuidanceModal, type DownloadFile } from "@/store";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -42,6 +43,17 @@ export default function DownloadGuidanceModal() {
       isActive={store.show}
       title="VOICEVOX ダウンロード案内"
       onClose={() => $downloadGuidanceModal.set({ show: false })}
+      footer={
+        <Button
+          href={withBaseUrl("/term/")}
+          kind="outline"
+          tone="neutral"
+          shape="rounded"
+          size="md"
+        >
+          利用規約
+        </Button>
+      }
     >
       <div className="space-y-md">
         <div className="gap-sm flex flex-col items-center text-center">
