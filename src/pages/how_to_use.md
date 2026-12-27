@@ -21,7 +21,7 @@ description: VOICEVOXソフトウェアの使い方です
 
 起動しようとすると「Windows によって PC が保護されました」というダイアログが表示されるかもしれません。その際は「詳細情報」をクリックし、発行元が「Kazuyuki Hiroshiba」であることを確認してから「実行」を選んでください。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image14.png" style="max-height: 16rem" alt="「Windows によって PC が保護されました」というダイアログ" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image15.png" style="max-height: 16rem" alt="「詳細情報」をクリックし、「実行」を選んでいる様子。" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image14.png" style="max-height: 16rem" alt="「Windows によって PC が保護されました」というダイアログ" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image15.png" style="max-height: 16rem" alt="「詳細情報」をクリックし、「実行」を選んでいる様子。" />
 
 </details>
 
@@ -35,17 +35,18 @@ description: VOICEVOXソフトウェアの使い方です
 
 初めて VOICEVOX を起動する際に Rosetta のインストールを促される場合は、案内に従ってインストールしてください。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/macos-big-sur-software-update-rosetta-alert.jpg" style="max-height: 12rem" alt="Rosettaのインストールを確認するダイアログ"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/macos-big-sur-software-update-rosetta-alert.jpg" style="max-height: 12rem" alt="Rosettaのインストールを確認するダイアログ"/>
 
 </details>
 
-## 音声合成エンジンのダウンロード
+## 音声合成エンジンのインストール
 
-インストーラー版をダウンロードした場合は、初回起動時に音声合成エンジンがダウンロードされます。
-ここでは、CPU 版と GPU 版のどちらをダウンロードするか選択できます。
-ダウンロードが完了したら、右上の「エディタを起動」ボタンからエディタを起動できます。
+初回起動時に音声合成エンジンをインストールする必要があります。インストール方法は以下の2種類があります。
 
-ZIP 版・tar.gz 版をダウンロードした場合は、音声合成エンジンのダウンロードは不要です。
+- 「ダウンロードしてインストールする」：CPU 版と GPU 版のどちらをダウンロードするか選択します。
+- 「ファイルからインストールする」：「VVPPファイルからインストール」をクリックし、あらかじめ用意したエンジンの VVPP ファイルを選択します。
+
+インストールが完了したら、右上の「エディタを起動」ボタンからエディタを起動できます。
 
 ### 音声合成エンジンのアップデート
 
@@ -61,17 +62,17 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 ※Mac 版では GPU モードに対応していないため GPU モードはご利用頂けません。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image4.png" style="max-height: 6rem" alt="音声合成エンジンを起動している様子" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image4.png" style="max-height: 6rem" alt="音声合成エンジンを起動している様子" />
 
 ## 音声の生成・再生
 
 キャラクターアイコンの右にある空白をクリックしてテキストを入力してみてください。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image19.png" style="max-height: 12rem" alt="キャラクターアイコンの右にある空白" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image19.png" style="max-height: 12rem" alt="キャラクターアイコンの右にある空白" />
 
 `Enter` キーを押して文章を確定すると、画面の下の方に読みとアクセントが表示されます。（１回目は反映まで数秒ほど時間がかかることがあります。）
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image6.png" style="max-height: 16rem" alt="画面の下の方に読みとアクセントが表示された様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image6.png" style="max-height: 16rem" alt="画面の下の方に読みとアクセントが表示された様子"/>
 
 再生ボタンを押すと音声が生成され、音声が再生されます。
 
@@ -79,7 +80,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 右下の＋ボタンを押すとテキスト欄が増え、複数の文章を並べることができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image10.png" style="max-height: 12rem" alt="テキスト欄が増えた様子" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image10.png" style="max-height: 12rem" alt="テキスト欄が増えた様子" />
 
 テキスト欄にマウスカーソルを合わせると出てくるゴミ箱のボタンで、そのテキスト欄を削除できます。
 
@@ -87,7 +88,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 テキスト入力欄の左にあるアイコンをクリックすると、テキストを読み上げてくれるキャラクターを変更することができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image7.png" style="max-height: 10rem" alt="左にあるアイコンをクリックしてほかのキャラクターアイコンが表示されている様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image7.png" style="max-height: 10rem" alt="左にあるアイコンをクリックしてほかのキャラクターアイコンが表示されている様子"/>
 
 キャラクターの表示順序は「キャラクター並び替え」で変更できます。
 
@@ -101,19 +102,19 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 例えば「ディープラーニング」がこのように分かれてしまった場合は、
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image9.png" style="max-height: 12rem" alt="「ディープラーニング」が「ディープ」と「ラーニング」に分かれた様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image9.png" style="max-height: 12rem" alt="「ディープラーニング」が「ディープ」と「ラーニング」に分かれた様子"/>
 
 ２つの隙間をクリックすると
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image3.png" style="max-height: 8rem" alt="「ディープ」と「ラーニング」の間にマウスカーソルを合わせている様子。マウスカーソルが当たっている部分が青色になります"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image3.png" style="max-height: 8rem" alt="「ディープ」と「ラーニング」の間にマウスカーソルを合わせている様子。マウスカーソルが当たっている部分が青色になります"/>
 
 このように１語にまとめることができます
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image8.png" style="max-height: 7rem" alt="「ディープ」と「ラーニング」が「ディープラーニング」の１語にまとまった様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image8.png" style="max-height: 7rem" alt="「ディープ」と「ラーニング」が「ディープラーニング」の１語にまとまった様子"/>
 
 逆に切り離したい場合は、文字の間をクリックして切り離すことができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image13.png" style="max-height: 7rem" alt="「ディープ」と「ラーニング」の間にマウスカーソルを合わせている様子。マウスカーソルが当たっている部分が青色になります"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image13.png" style="max-height: 7rem" alt="「ディープ」と「ラーニング」の間にマウスカーソルを合わせている様子。マウスカーソルが当たっている部分が青色になります"/>
 
 ## アクセントの変更
 
@@ -122,13 +123,13 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 アクセント箇所を変えるには、読みの上にあるバーを左右に動かします。
 例えば「ディープラーニング」を「↑ ディープラ ↓ アニング」と読んでほしい場合は、「ラ」の位置まで丸をスライドします。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image8.png" style="max-height: 7.5rem" alt="「ディープラーニング」" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image1.png" style="max-height: 8rem" alt="「↑ ディープラ ↓ アニング」" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image8.png" style="max-height: 7.5rem" alt="「ディープラーニング」" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image1.png" style="max-height: 8rem" alt="「↑ ディープラ ↓ アニング」" />
 
 ## パラメータの変更
 
 画面の右の欄で、テキスト欄ごとに話速や抑揚などのパラメータを変更することができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image24.png" style="max-height: 12rem" alt="右側にパラメータを調整する欄が表示されています。"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image24.png" style="max-height: 12rem" alt="右側にパラメータを調整する欄が表示されています。"/>
 
 - 話速
   - 読み上げ速度を変更できます。数値が大きいほど速くなります。
@@ -149,17 +150,17 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 「イントネーション」をクリックして現れる縦線のバーを上下させることで抑揚を表現できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image2.png" style="max-height: 8rem" alt="「イントネーション」をクリックして現れる縦線のバー"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image2.png" style="max-height: 8rem" alt="「イントネーション」をクリックして現れる縦線のバー"/>
 
 イントネーション調整スペースを縦に広くすることで、より細かく抑揚を調整することもできます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image18.png" style="max-height: 14rem" alt="イントネーション調整スペースを縦に広くした様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image18.png" style="max-height: 14rem" alt="イントネーション調整スペースを縦に広くした様子"/>
 
 マウスホイールで調整することもできます。Ctrl キー（Mac 版では Command キー）を押しながらマウスホイールを使うと更に細かく調整できます。Alt キー（Mac 版では Option キー）を押しながらイントネーションや長さを調整することで、同じアクセント区間内を同時に調整できます。
 
 また、「キ」や「ツ」や「ス」などが無声化されている場合、バーが灰色になっています。イントネーション欄のテキストをクリックすることで無声化を解くことができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image5.png" style="max-height: 10rem" alt="「キツツキデス」の「キ」と「ツ」と「ス」のバーが灰色になっている様子" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image12.png" style="max-height: 10rem" alt="「キツツキデス」のすべての文字のバーが青色で表示されている様子。" />
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image5.png" style="max-height: 10rem" alt="「キツツキデス」の「キ」と「ツ」と「ス」のバーが灰色になっている様子" /> → <img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image12.png" style="max-height: 10rem" alt="「キツツキデス」のすべての文字のバーが青色で表示されている様子。" />
 
 無声化できるものはイ行とウ行だけです。
 
@@ -167,7 +168,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 読みが思っているものと違う場合は、アクセント欄で読みをクリックすることで後から修正することもできます。テキスト欄と同様に、ひらがなや句読点、漢字も入力できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image20.png" style="max-height: 12rem" alt="アクセント欄で読みをクリックした様子。修正したいテキストが表示されたテキストボックスが表示されています。テキストボックスの内容を書き換えることで読みを修正できます。"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image20.png" style="max-height: 12rem" alt="アクセント欄で読みをクリックした様子。修正したいテキストが表示されたテキストボックスが表示されています。テキストボックスの内容を書き換えることで読みを修正できます。"/>
 
 修正箇所以外の調整結果はそのままなので、調整結果を維持したままテキストを修正したいときにも便利です。
 
@@ -175,7 +176,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 キャラクターによっては複数のスタイル（喋り方）を変えることができます。キャラクターの変更と同様に、テキスト欄左のアイコンから選択できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image21.png" style="max-height: 12rem" alt="キャラクターのアイコンをクリックすると別のキャラクターアイコンが表示されている様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image21.png" style="max-height: 12rem" alt="キャラクターのアイコンをクリックすると別のキャラクターアイコンが表示されている様子"/>
 
 キャラクターを選択したときに適用されるスタイルは、設定の「デフォルトスタイル」で変更できます。
 
@@ -186,13 +187,13 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 「長さ」をクリックして現れる縦線のバーを上げるとその音を長く、下げると短くできます。
 右のバーが母音、左のバーが子音に対応しています。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image22.png" style="max-height: 12rem" alt="一つの文字のバーが中央で縦に分かれている様子"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image22.png" style="max-height: 12rem" alt="一つの文字のバーが中央で縦に分かれている様子"/>
 
 ## 音声を途中から再生
 
 アクセント区間をクリックすることで、その区間から音声を再生できます。もう一度クリックすると解除できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image23.png" style="max-height: 8rem" alt="アクセント区間をクリックした様子。クリックされたアクセント区間が青色になっています。"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image23.png" style="max-height: 8rem" alt="アクセント区間をクリックした様子。クリックされたアクセント区間が青色になっています。"/>
 
 ## テキスト欄の複数選択
 
@@ -219,7 +220,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 このように読み込まれます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image17.png" style="max-height: 10rem" alt="テキストが読み込まれた様子。四国めたん「おはようございます」、四国めたん「こんにちは」、ずんだもん「こんばんは」、四国めたん「さようなら」のように、キャラクターと文章が読み込まれています"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image17.png" style="max-height: 10rem" alt="テキストが読み込まれた様子。四国めたん「おはようございます」、四国めたん「こんにちは」、ずんだもん「こんばんは」、四国めたん「さようなら」のように、キャラクターと文章が読み込まれています"/>
 
 スタイル名が指定されていない場合は、デフォルトスタイルのスタイルが適用されます。
 
@@ -262,7 +263,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 - 3
   - 長さ欄を表示
 - スライダーの上でマウスホイール
-  - スライダーの値を変更します（スライダー →<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/image16.png" style="max-height: 1rem" alt="スライダー、緑色の棒"/>）
+  - スライダーの値を変更します（スライダー →<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/image16.png" style="max-height: 1rem" alt="スライダー、緑色の棒"/>）
   - `Ctrl` キーを押しながらマウスホイールを使うと更に細かく調整できます
   - `Alt` キーを押しながらイントネーションや長さを調整することで、同じアクセント区間内を同時に調整できます
 - `Ctrl` + `G`
@@ -276,7 +277,7 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 
 ボタンをドラッグすることにより、画面上部にあるツールバーのボタンの種類や配置を変更することができます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/toolbar-customize.png" style="max-height: 18rem" alt="ツールバーカスタマイズ画面"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/toolbar-customize.png" style="max-height: 18rem" alt="ツールバーカスタマイズ画面"/>
 
 ## キャラクターの並び替え・試聴
 
@@ -295,13 +296,13 @@ GPU をお持ちの方は、音声の生成がずっと速い GPU モードを�
 読み方＆アクセント辞書画面を開くと、左に登録した単語のリストが表示されます。
 「追加」ボタンで新規に単語を登録できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/dict01.png" style="max-height: 17rem" alt="読み方＆アクセント辞書の単語リスト画面"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/dict01.png" style="max-height: 17rem" alt="読み方＆アクセント辞書の単語リスト画面"/>
 
 「単語」に登録したいテキストを、「読み」にそのテキストの読み方をひらがなかカタカナで入力してください。
 「アクセント調整」で自然になるアクセントを登録できます。
 もし登録した単語が反映されない場合は、「単語優先度」を上げてみてください。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/dict02.png" style="max-height: 17rem" alt="単語と読みとアクセントの登録画面"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/dict02.png" style="max-height: 17rem" alt="単語と読みとアクセントの登録画面"/>
 
 <!--
 TODO: 右クリックメニューの説明。項目が増えてきたら追加する。
@@ -312,7 +313,7 @@ TODO: 右クリックメニューの説明。項目が増えてきたら追加�
 VOICEVOX では、歌声合成機能がプロトタイプ版として提供されています。
 歌声合成手法は技術的に異なる２つの種類をご用意しています。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/song1.png" style="max-height: 17rem" alt="ソング機能を使って歌声合成やピアノロールでの編集ができる画面が写っています"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/song1.png" style="max-height: 17rem" alt="ソング機能を使って歌声合成やピアノロールでの編集ができる画面が写っています"/>
 
 - ハミング：キャラクターの喋り声に近い声で歌うことができます
 - ソング：歌声らしい声で歌うことができます
@@ -329,14 +330,21 @@ VOICEVOX では、歌声合成機能がプロトタイプ版として提供さ�
 
 ノートをダブルクリックすることで歌詞を入力できます。複数の文字を入力すれば一括入力できます。
 
-<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.26.3/public/res/song2.png" style="max-height: 8rem" alt="ノートに複数の文字を入力することで、後ろのノートに歌詞が送られる様子が写っています"/>
+<img src="https://raw.githubusercontent.com/VOICEVOX/voicevox/0.27.0/public/res/song2.png" style="max-height: 8rem" alt="ノートに複数の文字を入力することで、後ろのノートに歌詞が送られる様子が写っています"/>
+
+### シンガーと歌い方の変更
+
+画面左上のシンガー名をクリックすると、歌うキャラクターとスタイルを選べます。
+ソング用のシンガーに変更すると、歌い方もそのシンガーのものに切り替わります。ハミング用のシンガーに変更すると、変更前の歌い方が使える場合はそのまま引き継がれます。
+
+シンガー名の右にある「歌い方」をクリックすると、シンガーとは別に歌い方を選んだり、声量や音域を調整したりできます。
 
 ### 音域調整
 
-「音域調整」の値が大きいほど高い音域で、小さいほど低い音域でうまく歌えるようになります。
+「音域」の値が大きいほど高い音域で、小さいほど低い音域でうまく歌えるようになります。
 デフォルトではキャラクターに合う音域が設定されています。
 
-「音域調整」の値と中央のキーの関係はおおよそ以下の通りです。
+「音域」の値と中央のキーの関係はおおよそ以下の通りです。
 
 | 音域調整の値 | 中央のキー |
 | ------------ | ---------- |
@@ -349,13 +357,23 @@ VOICEVOX では、歌声合成機能がプロトタイプ版として提供さ�
 ### 声量調整
 
 デフォルトの設定だと、キャラクターによっては声が少しかすれてしまうことがあります。
-そのような場合は「声量調整」を`5`や`10`などにすることで、発声をより強くすることができます。
+そのような場合は「声量」を`5`や`10`などにすることで、発声をより強くすることができます。
 
 将来的にこの値は自動設定される予定です。
 
 ### ピッチ編集
 
-ツールバーからピッチ編集モードに切り替えることで、歌の音程を細かく制御することができます。
+ツールバーで「ピッチ」を選び、ピアノロール上をドラッグすると、歌の音程を細かく調整できます。
+
+### パラメーターパネルでの編集
+
+「設定」→「オプション」→「実験的機能」で「ソング：パラメーターパネルの表示」をオンにすると、ピアノロールの下にパラメーターパネルが表示されます。パネルのツールバーで編集したい項目を選んでください。
+
+- 音素タイミング：子音や母音を発音するタイミングを調整します。
+- テンション：歌声の張りを調整します。
+- ボリューム：歌声の声量を調整します。
+
+テンションとボリュームは、鉛筆ツールでパネル上をドラッグして線を描くと調整できます。編集を取り消したい部分は、消しゴムツールでドラッグしてください。
 
 ### インポート
 
@@ -371,7 +389,7 @@ Q. 赤くなって声が再生されない
 A. なにかしらのエラー状態を示しています。現在のバージョンでは、１つのノート（音符）につき日本語１文字分のみ入力できます。またノートが重なっていてもエラーとなります。
 
 Q. 思った高さの音が出ない  
-A. 音域がずれている可能性があります。「音域調整」で調整してみてください。
+A. 音域がずれている可能性があります。「歌い方」をクリックして「音域」を調整してみてください。
 
 ## オプション
 
@@ -395,6 +413,8 @@ Linux は Nvidia 製 GPU のみに対応しています。
 
 話速や抑揚などのパラメータをまとめて登録できるプリセット機能を利用できるようになります。ソフトウェアが終了しても設定したプリセットは残ります。  
 プリセットを再登録する際、同じプリセットを割り当てているテキスト欄のパラメータを一括で変更することもできます。
+
+パラメータを変更したあと、選択中のプリセットをもう一度選ぶと、登録した値に戻せます。
 
 スタイルごとに１つデフォルトプリセットが用意されています。
 
@@ -431,6 +451,7 @@ Linux は Nvidia 製 GPU のみに対応しています。
 #### 書き出しファイル名パターン
 
 音声やテキストファイルなどを書き出す際のファイル名をカスタマイズできます。
+タグに`$テキスト[20]$`のように文字数を指定すると、その部分を指定した文字数以内に収められます。指定できる文字数は 1〜99 です。
 
 #### 上書き防止
 
