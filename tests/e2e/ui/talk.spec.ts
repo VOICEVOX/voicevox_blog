@@ -60,6 +60,20 @@ test("ダウンロードボタン", async ({ page }) => {
     await expect(page).toHaveScreenshot();
   });
 
+  await test.step("tar.gz版のダウンロードボタンで２つ目のモーダルが表示される", async () => {
+    await modal.getByRole("radio", { name: "tar.gz" }).click();
+    await modal.getByRole("button", { name: "ダウンロード" }).click();
+    await expect(modal).toContainText("VOICEVOX ダウンロード案内");
+    await expect(page).toHaveScreenshot();
+  });
+
+  await test.step("２つ目のモーダルを閉じれる", async () => {
+    await modal.getByLabel("閉じる").click();
+    await expect(
+      modal.getByText("VOICEVOX ダウンロード", { exact: true }),
+    ).toBeVisible();
+  });
+
   await test.step("利用規約に飛べる", async () => {
     await modal.getByRole("link", { name: "利用規約", exact: true }).click();
     await expect(page).toHaveURL("/term/");
