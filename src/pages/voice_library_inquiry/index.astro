@@ -243,7 +243,7 @@ const qaItems = [
               hidden
             >
               ご不明な点は<a href="mailto:" class="vv-link mx-xs"
-                ><FontAwesomeIcon icon={faEnvelope} />&nbsp;</a
+                ><FontAwesomeIcon icon={faEnvelope} /></a
               >までお問い合わせください。
             </p>
           </div>
@@ -268,7 +268,7 @@ const qaItems = [
 
       const email = atob(encodedEmail);
       link.href += email;
-      link.append(email);
+      link.append(`\u00a0${email}`);
       contact.removeAttribute("hidden");
     });
   </script>
