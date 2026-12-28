@@ -12,7 +12,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Details from "./_Details.astro";
 import Section from "./_Section.astro";
 
-const contactEmail = "voicevox.info@gmail.com";
+const encodedContactEmail = btoa(["voicevox.info", "gmail.com"].join("@"));
 
 const steps = [
   {
@@ -237,11 +237,13 @@ const qaItems = [
               </Button>
             </div>
 
-            <p class="text-lg text-black">
-              ご不明な点は<a
-                href={`mailto:${contactEmail}`}
-                class="vv-link mx-xs"
-                ><FontAwesomeIcon icon={faEnvelope} />&nbsp;{contactEmail}</a
+            <p
+              class="text-lg text-black"
+              data-voicevox-contact-email={encodedContactEmail}
+              hidden
+            >
+              ご不明な点は<a href="mailto:" class="vv-link mx-xs"
+                ><FontAwesomeIcon icon={faEnvelope} /></a
               >までお問い合わせください。
             </p>
           </div>
@@ -249,4 +251,25 @@ const qaItems = [
       </div>
     </div>
   </main>
+
+  <script>
+    import { assertNonNullable } from "@/helper";
+
+    document.addEventListener("astro:page-load", () => {
+      const contact = document.querySelector(
+        "[data-voicevox-contact-email][hidden]",
+      );
+      if (contact == undefined) return;
+
+      const encodedEmail = contact.getAttribute("data-voicevox-contact-email");
+      const link = contact.querySelector("a");
+      assertNonNullable(encodedEmail);
+      assertNonNullable(link);
+
+      const email = atob(encodedEmail);
+      link.href += email;
+      link.append(`\u00a0${email}`);
+      contact.removeAttribute("hidden");
+    });
+  </script>
 </Base>
