@@ -1,0 +1,1 @@
+import{a as n}from"./index.C90rn6aM.js";document.addEventListener("astro:page-load",()=>{const e=document.querySelector("[data-voicevox-contact-email][hidden]");if(e==null)return;const o=e.getAttribute("data-voicevox-contact-email"),t=e.querySelector("a");n(o),n(t);const a=atob(o);t.href+=a,t.append(` ${a}`),e.removeAttribute("hidden")});
